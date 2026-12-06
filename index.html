@@ -915,9 +915,19 @@ const scaleObserver = new ResizeObserver(placeScale);
 scaleObserver.observe(map.attributionControl.getContainer());
 scaleObserver.observe(map.getContainer());
 
+// Uložený pohled = střed mapy, jak ji uživatel opustil (cyklus 95). Při startu mapa vzniká
+// v plné výšce a pruh výškového profilu se ukáže až s obnovenou trasou; do konce startu
+// (mapStarting) ho proto updateProfile ukáže se zachovaným středem, jinak by se výřez při
+// každém spuštění posunul na sever o půl výšky profilu (na telefonu i sbaleného panelu).
+// Leaflet při změně velikosti mapy posouvá o celé pixely: posun pod 1 px se neukládá,
+// aby se pohled ani o zaokrouhlení po spuštěních nesčítal.
+let mapStarting = true;
+let lastView = savedView;
 map.on("moveend", () => {
-  const c = map.getCenter();
-  saveJSON(VIEW_KEY, { lat: +c.lat.toFixed(6), lng: +c.lng.toFixed(6), zoom: map.getZoom() });
+  const c = map.getCenter(), zoom = map.getZoom();
+  if (zoom === lastView.zoom && map.latLngToContainerPoint([lastView.lat, lastView.lng]).distanceTo(map.getSize().divideBy(2)) < 1) return;
+  lastView = { lat: +c.lat.toFixed(6), lng: +c.lng.toFixed(6), zoom };
+  saveJSON(VIEW_KEY, lastView);
 });
 
 // ---------- Ovládací prvek „moje poloha“ ----------
@@ -1318,8 +1328,9 @@ function updateProfile(){
   profileProj = null;
   showProfileCursor();
   // Bez posunu: obsah mapy zůstane na místě (při plánování by mapa jinak poskočila pod rukou),
-  // profil jen zakryje / odkryje spodní pruh
-  if (changed) map.invalidateSize({ pan: false });
+  // profil jen zakryje / odkryje spodní pruh. Při startu naopak se zachovaným středem: mapa
+  // ukáže uložený pohled (viz mapStarting)
+  if (changed) map.invalidateSize({ pan: mapStarting });
 }
 function setProfileOn(on){
   profileOn = on;
@@ -7981,15 +7992,15 @@ async function startup(){
     params.delete("shared");
     const rest = params.toString();
     history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
-    // Neuložené úpravy v relaci nezahodit bez zeptání
-    if (!(await restorePlan())) await restoreSession();
   }
-  if (shared) {
-    await openSharedFile();
-    return;
+  try{
+    // Neuložené úpravy v relaci nezahodit bez zeptání (sdílený soubor se otevře až po obnovení)
+    if (shared) { if (!(await restorePlan())) await restoreSession(); }
+    else if (!(await restorePlan()) && !(await restoreSession())) { renderGpx(false); planIfIdle(); }
+  } finally {
+    mapStarting = false;              // obnoveno: dál profil obsah mapy neposouvá (cyklus 95)
   }
-  if (await restorePlan()) return;
-  if (!(await restoreSession())) { renderGpx(false); planIfIdle(); }
+  if (shared) await openSharedFile();
 }
 const started = startup();
 

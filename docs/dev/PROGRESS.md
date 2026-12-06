@@ -107,6 +107,7 @@ potvrzení od uživatele → další cyklus.
 | 92 | Zelená tečka na mapě (kurzor profilu) nad ikonami waypointů, pod jejich popisky (v125) | potvrzeno uživatelem (2026-11-27), testy 445/445 |
 | 93 | Výškový profil: plynulá barva podle strmosti (modrá – modrozelená – zelená – žlutá – červená od 20 %) zprůměrovaná přes ±3 px grafu, bez legendy; nové snímky README (v126) | potvrzeno uživatelem (2026-11-28), testy 446/446 |
 | 94 | Měřítko mapy nad atribucí, když se vedle ní nevejde (na telefonu po Generate turns nebo s OpenTopoMap zmizelo), v127 | potvrzeno uživatelem (2026-11-28), testy 448/448 |
+| 95 | Mapa po spuštění tam, kde ji uživatel opustil: výškový profil obnovené trasy se při startu ukáže se zachovaným středem, posun pod 1 px (zaokrouhlení Leafletu) se neukládá (v128) | čeká na test uživatele, testy 456/456 |
 
 ## Deník
 ### Cyklus 0 (2026-10-16)
@@ -980,3 +981,10 @@ potvrzení od uživatele → další cyklus.
 - README (EN i CZ): věta o měřítku doplněna.
 
 - Potvrzeno uživatelem (2026-11-28): měřítko na telefonu je vidět.
+
+### Cyklus 95 – pohled mapy po spuštění (2026-12-06)
+- Hlášení uživatele: v aplikaci nainstalované na Androidu se po každém spuštění výřez mapy posune nahoru (mapa klesne); má být přesně tam, kde ji uživatel opustil.
+- Příčina (reprodukováno v headless Chrome, Vracov 5km, zoom 16): uložený střed mapy se při každém načtení posunul na sever o 117 m (počítač) / 139 m (telefon). Pruh výškového profilu se ukáže až s trasou obnovenou z relace a `invalidateSize({ pan: false })` (cyklus 90) nechá obsah mapy na místě → střed o půl výšky profilu (na telefonu i sbaleného panelu) výš → `moveend` ho uloží. Podrobnosti viz DESIGN.md → „Výškový profil“ → „Pohled mapy po spuštění“.
+- Oprava: `mapStarting` – do konce obnovení relace / plánu při startu profil drží střed mapy (`pan: true`), potom zase obsah na místě (při plánování mapa pod rukou nepoposkočí); `moveend` neukládá posun pod 1 px (zaokrouhlení Leafletu na celé pixely při liché změně velikosti, jinak ½ px na spuštění). `startup` přepsán na jednu větev obnovení v `try … finally` (sdílený soubor se otevře až po obnovení, jako dřív). v128.
+- Testy: `profile.json` +8 kroků (počítač a telefon: pohled nastavený s otevřenou trasou → dvakrát načíst znovu → střed mapy do 1 px na místě a uložený pohled beze změny; okno o 1 px vyšší neuloží posun; po startu skrytí / zobrazení profilu nechá obsah mapy na místě a uloží nový střed). Bez opravy 6 z 8 kroků selže, bez hlídání 1 px 6 z 8 (uloženo 48.955101 / 48.955108 místo 48.9551). Všechny sady **456/456**.
+- Vedlejší zjištění (bez změny): po přepnutí emulace dotyku v testu (pointer coarse → fine) má Leaflet zastaralou velikost mapy (o 8 px, výška tlačítek v hlavičce profilu), protože změna `pointer` nevyvolá `resize`; ve skutečnosti se typ ukazatele za běhu nemění, proto neopraveno.

@@ -927,5 +927,123 @@
    "clickThrough": true,
    "events": "none"
   }
+ },
+ {
+  "name": "The map after a restart where it was left (cycle 95, the user: in the app installed on Android the view moved north with each start): the map is created at full height and the elevation profile appears only with the restored route – with the centre kept, nothing stored again",
+  "nav": "index.html",
+  "w": 1280,
+  "h": 800,
+  "mobile": false,
+  "eval": "window.__wait = (ms) => new Promise(r => setTimeout(r, ms));\nwindow.__V = { lat: 48.9551, lng: 17.2177, zoom: 16 };\n// Střed mapy proti uloženému pohledu v pixelech a uložený pohled\nwindow.__view = () => { const off = map.latLngToContainerPoint([__V.lat, __V.lng]).distanceTo(map.getSize().divideBy(2));\n  return { centred: off < 1 && map.getZoom() === __V.zoom, stored: JSON.parse(localStorage.getItem('addturngpx.view')), profile: !profileEl.hidden }; };\nlocalStorage.removeItem('addturngpx.profile');\nawait openFromUrl(location.origin + '/tests/fixtures/vracov-5km.gpx'); await __wait(300);\nmap.setView([__V.lat, __V.lng], __V.zoom, { animate: false }); await __wait(500);\nreturn __view()",
+  "expect": {
+   "centred": true,
+   "stored": {
+    "lat": 48.9551,
+    "lng": 17.2177,
+    "zoom": 16
+   },
+   "profile": true
+  }
+ },
+ {
+  "name": "… after a reload",
+  "nav": "index.html",
+  "eval": "window.__wait = (ms) => new Promise(r => setTimeout(r, ms));\nwindow.__V = { lat: 48.9551, lng: 17.2177, zoom: 16 };\n// Střed mapy proti uloženému pohledu v pixelech a uložený pohled\nwindow.__view = () => { const off = map.latLngToContainerPoint([__V.lat, __V.lng]).distanceTo(map.getSize().divideBy(2));\n  return { centred: off < 1 && map.getZoom() === __V.zoom, stored: JSON.parse(localStorage.getItem('addturngpx.view')), profile: !profileEl.hidden }; };\nawait started; await __wait(300);\nreturn __view()",
+  "expect": {
+   "centred": true,
+   "stored": {
+    "lat": 48.9551,
+    "lng": 17.2177,
+    "zoom": 16
+   },
+   "profile": true
+  }
+ },
+ {
+  "name": "… and after another reload",
+  "nav": "index.html",
+  "eval": "window.__wait = (ms) => new Promise(r => setTimeout(r, ms));\nwindow.__V = { lat: 48.9551, lng: 17.2177, zoom: 16 };\n// Střed mapy proti uloženému pohledu v pixelech a uložený pohled\nwindow.__view = () => { const off = map.latLngToContainerPoint([__V.lat, __V.lng]).distanceTo(map.getSize().divideBy(2));\n  return { centred: off < 1 && map.getZoom() === __V.zoom, stored: JSON.parse(localStorage.getItem('addturngpx.view')), profile: !profileEl.hidden }; };\nawait started; await __wait(300);\nreturn __view()",
+  "expect": {
+   "centred": true,
+   "stored": {
+    "lat": 48.9551,
+    "lng": 17.2177,
+    "zoom": 16
+   },
+   "profile": true
+  }
+ },
+ {
+  "name": "… a resize of the window by an odd number of pixels (Leaflet keeps the centre to whole pixels) doesn't store a shift under 1 px",
+  "h": 801,
+  "eval": "window.__wait = (ms) => new Promise(r => setTimeout(r, ms));\nwindow.__V = { lat: 48.9551, lng: 17.2177, zoom: 16 };\n// Střed mapy proti uloženému pohledu v pixelech a uložený pohled\nwindow.__view = () => { const off = map.latLngToContainerPoint([__V.lat, __V.lng]).distanceTo(map.getSize().divideBy(2));\n  return { centred: off < 1 && map.getZoom() === __V.zoom, stored: JSON.parse(localStorage.getItem('addturngpx.view')), profile: !profileEl.hidden }; };\nawait __wait(300);\nreturn __view()",
+  "expect": {
+   "centred": true,
+   "stored": {
+    "lat": 48.9551,
+    "lng": 17.2177,
+    "zoom": 16
+   },
+   "profile": true
+  }
+ },
+ {
+  "name": "… on a phone (the map is smaller by the profile and the collapsed panel)",
+  "nav": "index.html",
+  "w": 390,
+  "h": 844,
+  "mobile": true,
+  "eval": "window.__wait = (ms) => new Promise(r => setTimeout(r, ms));\nwindow.__V = { lat: 48.9551, lng: 17.2177, zoom: 16 };\n// Střed mapy proti uloženému pohledu v pixelech a uložený pohled\nwindow.__view = () => { const off = map.latLngToContainerPoint([__V.lat, __V.lng]).distanceTo(map.getSize().divideBy(2));\n  return { centred: off < 1 && map.getZoom() === __V.zoom, stored: JSON.parse(localStorage.getItem('addturngpx.view')), profile: !profileEl.hidden }; };\nawait started; map.setView([__V.lat, __V.lng], __V.zoom, { animate: false }); await __wait(500);\nreturn __view()",
+  "expect": {
+   "centred": true,
+   "stored": {
+    "lat": 48.9551,
+    "lng": 17.2177,
+    "zoom": 16
+   },
+   "profile": true
+  }
+ },
+ {
+  "name": "… after a reload on the phone",
+  "nav": "index.html",
+  "eval": "window.__wait = (ms) => new Promise(r => setTimeout(r, ms));\nwindow.__V = { lat: 48.9551, lng: 17.2177, zoom: 16 };\n// Střed mapy proti uloženému pohledu v pixelech a uložený pohled\nwindow.__view = () => { const off = map.latLngToContainerPoint([__V.lat, __V.lng]).distanceTo(map.getSize().divideBy(2));\n  return { centred: off < 1 && map.getZoom() === __V.zoom, stored: JSON.parse(localStorage.getItem('addturngpx.view')), profile: !profileEl.hidden }; };\nawait started; await __wait(300);\nreturn __view()",
+  "expect": {
+   "centred": true,
+   "stored": {
+    "lat": 48.9551,
+    "lng": 17.2177,
+    "zoom": 16
+   },
+   "profile": true
+  }
+ },
+ {
+  "name": "… and after another reload on the phone",
+  "nav": "index.html",
+  "eval": "window.__wait = (ms) => new Promise(r => setTimeout(r, ms));\nwindow.__V = { lat: 48.9551, lng: 17.2177, zoom: 16 };\n// Střed mapy proti uloženému pohledu v pixelech a uložený pohled\nwindow.__view = () => { const off = map.latLngToContainerPoint([__V.lat, __V.lng]).distanceTo(map.getSize().divideBy(2));\n  return { centred: off < 1 && map.getZoom() === __V.zoom, stored: JSON.parse(localStorage.getItem('addturngpx.view')), profile: !profileEl.hidden }; };\nawait started; await __wait(300);\nreturn __view()",
+  "expect": {
+   "centred": true,
+   "stored": {
+    "lat": 48.9551,
+    "lng": 17.2177,
+    "zoom": 16
+   },
+   "profile": true
+  }
+ },
+ {
+  "name": "… after the start the profile again keeps the map content in place (cycle 90: when planning the map doesn't jump under the hand) and the new centre is stored",
+  "nav": "index.html",
+  "w": 1280,
+  "h": 800,
+  "mobile": false,
+  "eval": "window.__wait = (ms) => new Promise(r => setTimeout(r, ms));\nwindow.__V = { lat: 48.9551, lng: 17.2177, zoom: 16 };\n// Střed mapy proti uloženému pohledu v pixelech a uložený pohled\nwindow.__view = () => { const off = map.latLngToContainerPoint([__V.lat, __V.lng]).distanceTo(map.getSize().divideBy(2));\n  return { centred: off < 1 && map.getZoom() === __V.zoom, stored: JSON.parse(localStorage.getItem('addturngpx.view')), profile: !profileEl.hidden }; };\nawait started; map.setView([__V.lat, __V.lng], __V.zoom, { animate: false }); await __wait(300);\nconst at = () => map.latLngToContainerPoint([__V.lat, __V.lng]).round();\nconst p0 = at(); setProfileOn(false); await __wait(300);\nconst p1 = at(), hidden = __view(); setProfileOn(true); await __wait(300);\nconst p2 = at(), shown = __view();\nreturn { inPlace: p0.equals(p1) && p1.equals(p2), hiddenMoved: !hidden.centred && hidden.stored.lat < __V.lat, back: shown.centred && Math.abs(shown.stored.lat - __V.lat) < 2e-6, profile: shown.profile }",
+  "expect": {
+   "inPlace": true,
+   "hiddenMoved": true,
+   "back": true,
+   "profile": true
+  }
  }
 ]
