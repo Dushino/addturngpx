@@ -802,5 +802,41 @@
    ],
    "neighbour": []
   }
+ },
+ {
+  "name": "The way the route lies on (cycle 99, the user's route 2026-12-17, real tiles, fixtures/two-turns-after-junction.gpx): 38 m from the start the route goes straight on 7 m to the next junction and turns right twice, so its direction 10 and 20 m away (23° and 69° off) fits no way – the way 5 m from the junction on the route decides: straight on along c, no instruction (before: a false Keep right at fork, the route's own way taken for another one); the other six turns stay; the editor suggests Straight on there; Debug turns says why",
+  "nav": "index.html",
+  "eval": "localStorage.removeItem(GEN_KEY); __setTiles({ of: 'fixture', osmf: 'fixture' }); await openFromUrl(location.origin + '/tests/fixtures/two-turns-after-junction.gpx'); junctionCache = null; await idbRun('readwrite', st => st.clear(), JUNCTION_STORE); const road = await loadJunctions({}); const pts = trackLines[0].pts, cum = lineCum(0); const J = road.junctions.find(J => J.latlng.distanceTo(L.latLng(48.971083, 17.272718)) < 0.5), p = junctionPasses(pts, cum, J)[0], why = {}; const t = junctionTurn(pts, cum, J, p, why), f = why.match.followed[0]; const before = wptItems.filter(w => w.type === 'Right_at_fork_turn').length; await generateTurns(); const turns = wptItems.filter(isEditable).map(w => w.type); const r = { source: road.source, missing: __tiles.missing.length, out: String.fromCharCode(97 + why.match.own), in: String.fromCharCode(97 + why.match.inc), from: f?.from, off: f && Math.round(f.toOff * 10) / 10, type: t.type, before, turns, editor: suggestType(0, 1) }; saveJSON(DEBUG_KEY, true); const at = wptItems.findIndex(w => w.type === 'Right_turn'); selectWpt(at, { from: 'list' }); await new Promise(r => setTimeout(r, 50)); r.debug = (document.querySelector('.debug-card')?.innerText || '').match(/The route goes out along way c: .*/)?.[0]; localStorage.removeItem(DEBUG_KEY); return r",
+  "expect": {
+   "source": "openfreemap",
+   "missing": 0,
+   "out": "c",
+   "in": "b",
+   "from": -1,
+   "off": 0,
+   "type": null,
+   "before": 2,
+   "turns": [
+    "Right_turn",
+    "Right_turn",
+    "Right_turn",
+    "Left_at_fork_turn",
+    "Right_at_fork_turn",
+    "Left_at_fork_turn"
+   ],
+   "editor": "Straight_turn",
+   "debug": "The route goes out along way c: 5 m from the junction it is 0.0 m from the route after it (the direction of the route 10 and 20 m away fits no way within 45°)"
+  }
+ },
+ {
+  "name": "… model junctions (cycle 99): the way out, and the same for the way in, when the route turns twice just after / before the junction; only a way within 1 m of the route counts (20° off = 1.7 m → none is taken, the route's own angle decides as before), only at a node the route passes through (within 1 m); a left turn and a right turn 4 m apart (Prague): the way out is found first, then the way in, which the direction had taken for the way out → Turn right",
+  "eval": "localStorage.removeItem(GEN_KEY); const mk = (pts) => '<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" creator=\"AddTurn gpx 1.0\" version=\"1.1\">\\n<rte>\\n' + pts.map(p => '<rtept lat=\"' + p.lat.toFixed(6) + '\" lon=\"' + p.lng.toFixed(6) + '\"><ele>200</ele></rtept>\\n').join('') + '</rte>\\n</gpx>'; const O = L.latLng(49.5, 17.5), m2ll = (x, y) => L.latLng(O.lat + y / 111320, O.lng + x / (111320 * Math.cos(O.lat * Math.PI / 180))); const open = (xy) => loadGpxText(mk(xy.map(([x, y]) => m2ll(x, y))), { fileName: 'at-junction.gpx' }); const J = (x, y, br) => ({ latlng: m2ll(x, y), branches: br, dirs: br.map(b => [b, b, b]) }); const T = (xy, j) => { open(xy); const pts = trackLines[0].pts, cum = lineCum(0), p = junctionPasses(pts, cum, j)[0], why = {}, r = junctionTurn(pts, cum, j, p, why), n = (k) => k < 0 ? '-' : branchDirs(j)[k][0]; return 'in ' + n(why.match.inc) + ', out ' + n(why.match.own) + ', by position ' + why.match.followed.map(f => f.sign > 0 ? 'out' : 'in').join() + ': ' + (r.type || 'none'); }; const go = ([x, y], b, d) => [x + d * Math.sin(b * Math.PI / 180), y + d * Math.cos(b * Math.PI / 180)]; const n0 = [0, 100], p1 = go(n0, 333, 4.2), q1 = go(n0, 238, 6), zig = [go(p1, 58, 40), p1, n0, q1, go(q1, 330, 40)]; const after = [[0, 0], [0, 107], [8, 107], [8, 60]], before = [[8, 140], [8, 93], [0, 93], [0, 200]]; return { out: T(after, J(0, 100, [180, 0, 290])), in: T(before, J(0, 100, [180, 0, 250])), far: T(after, J(0, 100, [180, 340, 290])), beside: T(after, J(-1.5, 100, [180, 0, 290])), zigzag: T(zig, J(0, 100, [238, 58, 333, 150])) }",
+  "expect": {
+   "out": "in 180, out 0, by position out: none",
+   "in": "in 180, out 0, by position in: none",
+   "far": "in 180, out -, by position : Right_at_fork_turn",
+   "beside": "in 180, out -, by position : Right_at_fork_turn",
+   "zigzag": "in 333, out 238, by position out,in: Right_turn"
+  }
  }
 ]

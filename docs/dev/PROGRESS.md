@@ -111,6 +111,7 @@ potvrzení od uživatele → další cyklus.
 | 96 | README (EN i CZ): obecné GPX, FIT / Garmin a GPX pro Suunto jako tři rovnocenné druhy souborů, obecný Quick start, samostatné oddíly (jen dokumentace, v128) | nahrazeno cyklem 98 |
 | 97 | Texty v aplikaci bez přednosti Suunta: popis v manifestu, název trasy, varování u waypointů mimo trasu i pro Export FIT; nové snímky README (v129) | nahrazeno cyklem 98, testy 457/457 |
 | 98 | README a texty aplikace: rozlišené obecné GPX, GPX upravené pro Suunto a FIT; Suunto jen tam, kde je nutné (v130) | potvrzeno uživatelem (2026-12-17), testy 457/457 |
+| 99 | Cesta, po které trasa vede, podle polohy i tehdy, když směr v 10 / 20 m neodpovídá žádné (falešné Keep right at fork, Route 2026-12-17, 38 m); testy pravidel cyklu 45 (v131) | implementováno, testy 465/465; čeká na test uživatele |
 
 ## Deník
 ### Cyklus 0 (2026-10-16)
@@ -1047,3 +1048,11 @@ potvrzení od uživatele → další cyklus.
 - Návrh: kontrolu použít i bez vybrané cesty (příjezd i odjezd, jen uzly do 1 m od trasy). Změřeno v dočasné kopii, živé dlaždice, 72 tras ze `samples` a `tests/fixtures`: změna jen na dvou – tady Keep right zmizí; Brno---work 755 a 762 m místo Keep right / Keep left at fork → Turn right / Turn left (křižovatka, trasa zahýbá o 111° a po 7,5 m zpět). 7 sad týkajících se generátoru se zkušební opravou prošlo (146/146).
 - Neřeší: průchody, kde trasa opravdu neleží na žádné zakreslené cestě (nepřichycený záznam GNSS – UTMB 13 pokynů, Praha 1; Brno---work 1, uzel 3,5 m vedle trasy).
 - Zvýšení hranice 45° nenavrženo: jen by posunulo místo, kde se chyba objeví.
+
+### Cyklus 99 – cesta podle polohy, i když směr žádnou nevybere (2026-12-17)
+- Rozhodnutí uživatele: zapracovat návrh z analýzy výše i s testem na jeho trase.
+- `routeBranches`: kontrola polohy (cyklus 76) běží i bez větve vybrané směrem; nejdřív odjezd, pak příjezd bez větve odjezdu (dřív se vylučovala větev vybraná směrem, i když ji poloha opravila). Debug turns: „The route goes out along way c: 5 m from the junction it is 0.0 m from the route after it (the direction of the route 10 and 20 m away fits no way within 45°)“. README EN/CZ. Cache v131.
+- **Oprava údaje z analýzy výše:** „změna jen na dvou trasách“ platí jen pro nepřichycené trasy. Cyklus 76 totéž rozšíření nepoužil, protože měnilo Brno---work 755 / 762 m a desítky rozcestí v přichycené Praze; při návrhu jsem to přehlédl. Doměřeno na přichycených trasách (*Snap to roads*, živé dlaždice, 10 tras): Praha 187 → 181 pokynů (22 průchodů), UTMB 299 → 297 (3), brno-route 18 → 18 (1), Brno---work 17 → 17 (2), ostatní beze změny.
+- Všech 28 průchodů prohlédnuto podle geometrie: u každého leží do 1 m od trasy právě jedna cesta. Typicky trasa rovně s falešným Keep / Turn → nic (Praha 8311, 9358, 12912, 13840 m; UTMB 114,54 km), odbočka vydávaná za rozcestí → Turn (Praha 2134 m, Brno---work 757 / 764 m, UTMB 173,72 km), chybějící odbočka na „T“ doplněna (Praha 1551, 4922, 8675 m), dvě odbočky 4 m od sebe (Praha 8675 vlevo + 8679 vpravo).
+- Brno---work 755 / 762 m: Turn right / Turn left tam dával generátor do cyklu 65 a Suunto tam samo zapsalo „Turn sharp right onto náměstí Svobody“ a „Turn sharp left“; Keep přišlo až se sektory.
+- Testy: `tiles.json` +2 (trasa uživatele se skutečnou dlaždicí 14/8978/5628, modelové křižovatky); na v130 oba selžou. Všechny sady **465/465**.

@@ -5179,6 +5179,10 @@ const ROUTE_MATCH_M = [10, 20];
 // Kontrola, že trasa po vybrané větvi opravdu vede (cyklus 76): bod větve 5 m od uzlu,
 // trasa 30 m za / před uzlem; dál než 3 m = nevede, jiná větev do 1 m = vede po ní.
 // 3 m (ne méně): záznam GNSS bez přichycení leží 2–3 m vedle cesty.
+// Nevybere-li směr žádnou větev, rozhodne jen poloha: větev do 1 m od trasy (cyklus 99).
+// Trasa za křižovatkou 7 m rovně a hned dvakrát doprava: směr v 10 / 20 m byl od cesty rovně
+// v průměru 46° (Route 2026-12-17, 38 m) → žádná větev, cesta trasy se pak brala jako „jiná
+// cesta rovně“ a vyšlo falešné Keep right at fork.
 const FOLLOW_PROBE_M = 5, FOLLOW_OFF_M = 3, FOLLOW_ON_M = 1, FOLLOW_SPAN_M = 30;
 function routeBranches(pts, cum, s, J, lo = 0, hi = Infinity){
   const at = pointAtDist(pts, cum, s), dirs = branchDirs(J), total = cum[cum.length - 1];
@@ -5200,19 +5204,20 @@ function routeBranches(pts, cum, s, J, lo = 0, hi = Infinity){
   // od trasy (za / před uzlem) a jiná větev do FOLLOW_ON_M → trasa vede po té jiné (cyklus 76,
   // UTMB 4,03 km: trasa jede 5 m rovně k další křižovatce a odbočí na cestu souběžnou s větví,
   // kterou vybral směr v 10 / 20 m)
-  const follow = (k, sign) => {
-    if (k < 0) return k;
+  // other = větev druhého směru (příjezd / odjezd), ta se nevybere
+  const follow = (k, sign, other) => {
     const a = sign > 0 ? s : Math.max(0, lo, s - FOLLOW_SPAN_M), b = sign > 0 ? Math.min(total, hi, s + FOLLOW_SPAN_M) : s;
     if (b - a < FOLLOW_PROBE_M) return k;
     const off = (j) => routeDistRange(pts, cum, destPoint(J.latlng, dirs[j][0], FOLLOW_PROBE_M), a, b);
-    if (off(k) <= FOLLOW_OFF_M) return k;
+    if (k >= 0 && off(k) <= FOLLOW_OFF_M) return k;
     let best = k, bestOff = FOLLOW_ON_M;
-    dirs.forEach((ds, j) => { if (j === k || j === (sign > 0 ? inc : own)) return; const d = off(j); if (d <= bestOff) { best = j; bestOff = d; } });
-    if (best !== k) followed.push({ sign, from: k, fromOff: off(k), to: best, toOff: bestOff });
+    dirs.forEach((ds, j) => { if (j === k || j === other) return; const d = off(j); if (d <= bestOff) { best = j; bestOff = d; } });
+    if (best !== k) followed.push({ sign, from: k, fromOff: k < 0 ? null : off(k), to: best, toOff: bestOff });
     return best;
   };
   const followed = [];
-  return { own: follow(own, 1), inc: follow(inc, -1), followed };
+  const out = follow(own, 1, inc);
+  return { own: out, inc: follow(inc, -1, out), followed };
 }
 // Vzdálenost bodu q od úseku trasy mezi a a b m od začátku čáry
 function routeDistRange(pts, cum, q, a, b){
@@ -6110,7 +6115,10 @@ function dbgItemLines(it, D, { report = false } = {}){
   else if (why.tip != null && why.tip >= 1) L.push(it.pass.lo != null
     ? `The route comes back from a turnaround ${fmtDist(why.tip)} before the junction: the way in is measured from there; the U-turn and this instruction are both written, closer than the minimum spacing` + (why.tip < TIP_GAP_M ? `, the instruction ${TIP_GAP_M} m after the U-turn` : "")
     : `The route turns back ${fmtDist(why.tip)} after the junction: the way out is measured up to there; this instruction and the U-turn are both written, closer than the minimum spacing`);
-  for (const f of why.match?.followed || []) L.push(`The route ${f.sign > 0 ? "goes out" : "comes in"} along way ${dbgLetter(f.to)}, not ${dbgLetter(f.from)}: ` +
+  for (const f of why.match?.followed || []) L.push(f.from < 0
+    ? `The route ${f.sign > 0 ? "goes out" : "comes in"} along way ${dbgLetter(f.to)}: ${FOLLOW_PROBE_M} m from the junction it is ${f.toOff.toFixed(1)} m from the route ${f.sign > 0 ? "after" : "before"} it ` +
+      `(the direction of the route ${ROUTE_MATCH_M.join(" and ")} m away fits no way within ${FORK_MATCH_DEG}°)`
+    : `The route ${f.sign > 0 ? "goes out" : "comes in"} along way ${dbgLetter(f.to)}, not ${dbgLetter(f.from)}: ` +
     `${FOLLOW_PROBE_M} m from the junction way ${dbgLetter(f.from)} is ${f.fromOff.toFixed(1)} m from the route ${f.sign > 0 ? "after" : "before"} it, way ${dbgLetter(f.to)} ${f.toOff.toFixed(1)} m ` +
     `(the direction of the route ${ROUTE_MATCH_M.join(" and ")} m away pointed to ${dbgLetter(f.from)})`);
   if (!it.r) { L.push(`Not used: ${why.rule}`); return L; }
