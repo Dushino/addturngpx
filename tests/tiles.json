@@ -681,5 +681,126 @@
    "rule": "The route goes straight on (15°, sector A) and no other way does: no instruction needed; no other way leads ahead within 25° of the route (narrow fork angle). 15° is within 7.5° of sector B, judged as there too: The route bends by 15° (sector B) between other ways that go straight on or slightly to the side (c, d), and it is the least bent way: no instruction needed (Bear would point to the outer way)",
    "ruleH": "The route bends by 30° (sector H) between other ways that go straight on or slightly to the side (c, d), and it is the least bent way: no instruction needed (Bear would point to the outer way)"
   }
+ },
+ {
+  "name": "An instruction belongs to a junction the route passes through (cycle 45; model junctions, the route goes straight north, the fork has ways 180 / 0 / 20°): up to 5 m from the route line it counts (Keep left at fork), farther it lies beside the route – no turn; a node on the line with no way within 45° of the route isn't the route's junction either",
+  "nav": "index.html",
+  "eval": "localStorage.removeItem(GEN_KEY); const mk = (pts) => '<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" creator=\"AddTurn gpx 1.0\" version=\"1.1\">\\n<rte>\\n' + pts.map(p => '<rtept lat=\"' + p.lat.toFixed(6) + '\" lon=\"' + p.lng.toFixed(6) + '\"><ele>200</ele></rtept>\\n').join('') + '</rte>\\n</gpx>'; const O = L.latLng(49.5, 17.5), m2ll = (x, y) => L.latLng(O.lat + y / 111320, O.lng + x / (111320 * Math.cos(O.lat * Math.PI / 180))); const open = (xy) => loadGpxText(mk(xy.map(([x, y]) => m2ll(x, y))), { fileName: 'at-junction.gpx' }); const J = (x, y, br) => ({ latlng: m2ll(x, y), branches: br, dirs: br.map(b => [b, b, b]) }); const gen = (js, over = {}) => computeTurns({ mode: 'replace', spacing: 0, lead: 0, ...over }, js).add; open([[0, 0], [0, 200]]); const pts = trackLines[0].pts, cum = lineCum(0); const T = (x, br = [180, 0, 20]) => { const j = J(x, 100, br), why = {}, r = junctionTurn(pts, cum, j, junctionPasses(pts, cum, j)[0], why); return { r: r ? r.type || 'none' : why.rule, add: gen([j]).map(c => c.type) }; }; return { on: T(0), at4: T(-4.8), at5: T(-5.2), at7: T(7.5), crossing: T(0, [60, 120, 270]) }",
+  "expect": {
+   "on": {
+    "r": "Left_at_fork_turn",
+    "add": [
+     "Left_at_fork_turn"
+    ]
+   },
+   "at4": {
+    "r": "Left_at_fork_turn",
+    "add": [
+     "Left_at_fork_turn"
+    ]
+   },
+   "at5": {
+    "r": "The route line passes 5.2 m from the junction (more than 5 m): it lies beside the route",
+    "add": []
+   },
+   "at7": {
+    "r": "The route line passes 7.5 m from the junction (more than 5 m): it lies beside the route",
+    "add": []
+   },
+   "crossing": {
+    "r": "The route follows none of its ways (within 45°): it lies beside the route",
+    "add": []
+   }
+  }
+ },
+ {
+  "name": "… the instruction lies right at the junction (cycle 45; model junctions): on a long segment a new route point at the junction's projection, though a route point is 6 m or 1.5 m away; a route point within 1 m is used; Generate turns puts the waypoint exactly on a route point, the route keeps its shape",
+  "eval": "localStorage.removeItem(GEN_KEY); const mk = (pts) => '<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" creator=\"AddTurn gpx 1.0\" version=\"1.1\">\\n<rte>\\n' + pts.map(p => '<rtept lat=\"' + p.lat.toFixed(6) + '\" lon=\"' + p.lng.toFixed(6) + '\"><ele>200</ele></rtept>\\n').join('') + '</rte>\\n</gpx>'; const O = L.latLng(49.5, 17.5), m2ll = (x, y) => L.latLng(O.lat + y / 111320, O.lng + x / (111320 * Math.cos(O.lat * Math.PI / 180))); const open = (xy) => loadGpxText(mk(xy.map(([x, y]) => m2ll(x, y))), { fileName: 'at-junction.gpx' }); const J = (x, y, br) => ({ latlng: m2ll(x, y), branches: br, dirs: br.map(b => [b, b, b]) }); const gen = (js, over = {}) => computeTurns({ mode: 'replace', spacing: 0, lead: 0, ...over }, js).add; const place = (xy, x = 0) => { open(xy); return gen([J(x, 100, [180, 0, 20])]).map(c => (c.at.seg != null ? 'new point after ' + c.at.seg : 'point ' + c.at.idx) + ', ' + Math.round(m2ll(0, 100).distanceTo(c.latlng) * 2) / 2 + ' m from it'); }; const r = { long: place([[0, 0], [0, 200]]), beside: place([[0, 0], [0, 200]], 4), at6: place([[0, 0], [0, 106], [0, 200]]), at1_5: place([[0, 0], [0, 98.5], [0, 200]]), at0_6: place([[0, 0], [0, 100.6], [0, 200]]) }; open([[0, 0], [0, 200]]); const before = lineCum(0).at(-1); applyTurns({ add: gen([J(4, 100, [180, 0, 20])]), remove: [], junctions: 1 }); const w = wptItems.find(w => w.type === 'Left_at_fork_turn'), pts = trackLines[0].pts; r.points = pts.length; r.onPoint = pts.findIndex(p => p.equals(w.latlng, 0)); r.lng = new Set(pts.map(p => p.lng)).size; r.sameLength = Math.abs(lineCum(0).at(-1) - before) < 0.01; return r",
+  "expect": {
+   "long": [
+    "new point after 0, 0 m from it"
+   ],
+   "beside": [
+    "new point after 0, 0 m from it"
+   ],
+   "at6": [
+    "new point after 0, 0 m from it"
+   ],
+   "at1_5": [
+    "new point after 1, 0 m from it"
+   ],
+   "at0_6": [
+    "point 1, 0.5 m from it"
+   ],
+   "points": 3,
+   "onPoint": 1,
+   "lng": 1,
+   "sameLength": true
+  }
+ },
+ {
+  "name": "… turns in advance count from the junction, not from the nearest route point, and only a junction the route passes through shortens them (cycle 45; model junctions): a Turn right at 100 m, 30 m in advance → 70 m; a crossroads on the line at 80 m → 90 m (10 m after it); the same crossroads 7.5 m beside the route → 70 m",
+  "eval": "localStorage.removeItem(GEN_KEY); const mk = (pts) => '<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" creator=\"AddTurn gpx 1.0\" version=\"1.1\">\\n<rte>\\n' + pts.map(p => '<rtept lat=\"' + p.lat.toFixed(6) + '\" lon=\"' + p.lng.toFixed(6) + '\"><ele>200</ele></rtept>\\n').join('') + '</rte>\\n</gpx>'; const O = L.latLng(49.5, 17.5), m2ll = (x, y) => L.latLng(O.lat + y / 111320, O.lng + x / (111320 * Math.cos(O.lat * Math.PI / 180))); const open = (xy) => loadGpxText(mk(xy.map(([x, y]) => m2ll(x, y))), { fileName: 'at-junction.gpx' }); const J = (x, y, br) => ({ latlng: m2ll(x, y), branches: br, dirs: br.map(b => [b, b, b]) }); const gen = (js, over = {}) => computeTurns({ mode: 'replace', spacing: 0, lead: 0, ...over }, js).add; open([[0, 0], [0, 100], [100, 100]]); const t = J(0, 100, [180, 0, 90]); const at = (js) => gen(js, { lead: 30 }).map(c => c.type + ' ' + Math.round((c.latlng.lat - O.lat) * 111320 * 2) / 2); return { alone: at([t]), onLine: at([t, J(0, 80, [180, 0, 90, 270])]), beside: at([t, J(-7.5, 80, [180, 0, 90, 270])]) }",
+  "expect": {
+   "alone": [
+    "Right_turn 70"
+   ],
+   "onLine": [
+    "Right_turn 90"
+   ],
+   "beside": [
+    "Right_turn 70"
+   ]
+  }
+ },
+ {
+  "name": "… the arrow shows the way in measured 15 m back along the route (cycle 45; model junction, Brno 2026-11-11): the route bends left 2 m before the junction where the waypoint lies – the arrow is turned by the way in (within 10° of north), not by the last 2 m (80° to the left)",
+  "eval": "localStorage.removeItem(GEN_KEY); const mk = (pts) => '<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>\\n<gpx xmlns=\"http://www.topografix.com/GPX/1/1\" creator=\"AddTurn gpx 1.0\" version=\"1.1\">\\n<rte>\\n' + pts.map(p => '<rtept lat=\"' + p.lat.toFixed(6) + '\" lon=\"' + p.lng.toFixed(6) + '\"><ele>200</ele></rtept>\\n').join('') + '</rte>\\n</gpx>'; const O = L.latLng(49.5, 17.5), m2ll = (x, y) => L.latLng(O.lat + y / 111320, O.lng + x / (111320 * Math.cos(O.lat * Math.PI / 180))); const open = (xy) => loadGpxText(mk(xy.map(([x, y]) => m2ll(x, y))), { fileName: 'at-junction.gpx' }); const J = (x, y, br) => ({ latlng: m2ll(x, y), branches: br, dirs: br.map(b => [b, b, b]) }); const gen = (js, over = {}) => computeTurns({ mode: 'replace', spacing: 0, lead: 0, ...over }, js).add; const b = 80 * Math.PI / 180, k = (d) => [-d * Math.sin(b), 98 + d * Math.cos(b)]; open([[0, 0], [0, 98], k(100)]); applyTurns({ add: gen([J(...k(2), [180, 0, 280])]), remove: [], junctions: 1 }); const w = wptItems.find(w => isEditable(w)), pts = trackLines[0].pts, i = pts.findIndex(p => p.equals(w.latlng, 0)); return { type: w.type, fromBend: Math.round(pts[1].distanceTo(pts[i])), last: Math.round(bearing(pts[i - 1], pts[i]) / 10) * 10, arrow: Math.abs(w.bearing) < 10 }",
+  "expect": {
+   "type": "Left_turn",
+   "fromBend": 2,
+   "last": -80,
+   "arrow": true
+  }
+ },
+ {
+  "name": "Directions of the ways 5 / 10 / 20 m from the junction along the line (cycle 45; synthetic tiles and the same roads as Overpass data): a way that bends 7 m after the junction has three different directions, a straight way one, a way ending at the next junction 7 m away keeps the direction to its end; both sources agree",
+  "nav": "index.html",
+  "eval": "await openFromUrl(location.origin + '/tests/fixtures/vracov-5km.gpx'); const P = P18(trackLines[0].pts[10]), mpp = metersPerPx18(trackLines[0].pts[10].lat), tx = Math.floor(P.x / 4096), ty = Math.floor(P.y / 4096); const ways = [[[-60, 0], [0, 0]], [[0, 0], [7, 0], [7, -60]], [[0, 0], [0, 60]], [[0, 0], [0, -7]], [[-60, -7], [0, -7]], [[0, -7], [0, -60]]]; const px = ([x, y]) => [Math.round(P.x + x / mpp), Math.round(P.y + y / mpp)]; const lines = ways.map(w => ({ tags: { class: 'track' }, ext: 4096, pts: w.map(p => { const [x, y] = px(p); return [x - tx * 4096, y - ty * 4096]; }) })); const O = CRS.pointToLatLng(L.point(...px([0, 0])), 18); const near = (js) => js.filter(j => j.latlng.distanceTo(O) < 1); const show = (j) => j.dirs.map(ds => ds.map(b => Math.round((b + 360) % 360) % 360)).sort((a, b) => a[0] - b[0] || a[2] - b[2]); const A = near(junctionsFromTiles([{ x: tx, y: ty, lines }])); const nodes = new Map(); for (const w of ways) w.map(px).forEach((q, i, all) => { const id = q.join(), prev = i && all[i - 1].join(); if (!nodes.has(id)) nodes.set(id, { latlng: CRS.pointToLatLng(L.point(...q), 18), nb: new Set() }); if (i) { nodes.get(id).nb.add(prev); nodes.get(prev).nb.add(id); } }); const B = near(overpassJunctions(nodes)); const a = show(A[0]), b = show(B[0]); return { n: [A.length, B.length], straight: a.filter(ds => ds[0] === ds[1] && ds[1] === ds[2]).map(ds => ds[0]), bent: a.filter(ds => ds[0] !== ds[2]).map(ds => ds.map(x => Math.round(x / 5) * 5)), agree: a.length === b.length && a.every((ds, i) => ds.every((x, k) => Math.abs(angleDiff(x, b[i][k])) <= 2)) }",
+  "expect": {
+   "n": [
+    1,
+    1
+   ],
+   "straight": [
+    0,
+    180,
+    270
+   ],
+   "bent": [
+    [
+     90,
+     65,
+     30
+    ]
+   ],
+   "agree": true
+  }
+ },
+ {
+  "name": "Road data at a tile edge (cycle 45; synthetic tiles, Okruh start): a way really ending on a road close to the tile edge lies outside the neighbouring tile that contains it too – it is still connected, a T junction with 3 ways, whatever the order of the tiles; only in the neighbouring tile the end may be a cut → no junction",
+  "eval": "const P = P18(trackLines[0].pts[10]), tx = Math.floor(P.x / 4096), ty = Math.floor(P.y / 4096); const tile = (x) => { const ox = P.x - x * 4096, oy = P.y - ty * 4096, l = (pts) => ({ tags: { class: 'track' }, ext: 4096, pts: pts.map(([a, b]) => [Math.round(ox + a), Math.round(oy + b)]) }); return { x, y: ty, lines: [l([[0, -50], [0, 50]]), l([[-100, 0], [0, 0]])] }; }; const n = (...ts) => { const js = junctionsFromTiles(ts).filter(j => P18(j.latlng).distanceTo(P) < 60); return js.map(j => j.branches.length); }; return { own: n(tile(tx)), both: n(tile(tx), tile(tx - 1)), reversed: n(tile(tx - 1), tile(tx)), neighbour: n(tile(tx - 1)) }",
+  "expect": {
+   "own": [
+    3
+   ],
+   "both": [
+    3
+   ],
+   "reversed": [
+    3
+   ],
+   "neighbour": []
+  }
  }
 ]

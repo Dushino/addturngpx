@@ -43,52 +43,52 @@ potvrzení od uživatele → další cyklus.
 | 29 | Výstup: `creator="AddTurn gpx 1.0"` a konce řádků (pokus s hodinkami) | hotovo, potvrzeno uživatelem včetně importu do aplikace Suunto (2026-10-31); chování na hodinkách zatím nenahlášeno |
 | 30 | Generátor doplňuje Name; Fit route při plánování; poloha se dá skrýt | hotovo, potvrzeno uživatelem (2026-10-31) |
 | 31 | Settings: drawer zprava s API klíčem a parametry generátoru | hotovo, potvrzeno uživatelem (2026-10-31) |
-| 32 | Otevření GPX ze systému: Android přes Sdílet (`share_target`), počítač přes `file_handlers` | hotovo, Android (Sdílet) potvrzen uživatelem (2026-11-03), počítač čeká na test |
+| 32 | Otevření GPX ze systému: Android přes Sdílet (`share_target`), počítač přes `file_handlers` | hotovo, Android (Sdílet) potvrzen uživatelem (2026-11-03), počítač (2026-12-17) |
 | 33 | „Already installed“ u dvou aplikací: chyba Chrome 154–156, oprava README; **doplněno 2026-11-06:** rozhodla až oprava manifestu (absolutní `start_url` a `scope`, commit uživatele) | vyřešeno uživatelem (2026-11-06), instalace obou ověřena i na tabletu |
 | 34 | Turns in advance: odbočky z generátoru X m před křižovatkou (Settings); opravy rozcestí, bariéry předstihu, U-turn na otočkách | hotovo, potvrzeno uživatelem (2026-11-05); na hodinkách T10 |
 | 35 | Edit route: posun, smazání a vložení bodů trasy mimo plánovač (mezikrok k přeplánování) | hotovo, potvrzeno uživatelem (2026-11-05) |
 | 36 | Edit route: hledání cesty (Follow roads, GraphHopper) při posunu, vložení a smazání bodu | hotovo, potvrzeno uživatelem (2026-11-05) |
 | 37 | Zjednodušení: Generate turns jedním tlačítkem (Replace, hned zapsat), karta generátoru zrušena | hotovo, potvrzeno uživatelem (2026-11-05) |
 | 38 | Zjednodušení editoru waypointu: bez Position on route (Previous / Next point, tip o tažení) | hotovo, potvrzeno uživatelem (2026-11-05) |
-| 39 | Pokyny podle tvaru křižovatky, jedna funkce pro generátor i nápovědu v editoru, Minimum angle zrušeno | hotovo, čeká na test uživatele |
+| 39 | Pokyny podle tvaru křižovatky, jedna funkce pro generátor i nápovědu v editoru, Minimum angle zrušeno | hotovo, potvrzeno uživatelem (2026-12-17) |
 | 40 | Volba průchodu pro waypoint na místě, kudy trasa vede víckrát (dialog, Pass v editoru) | hotovo, potvrzeno uživatelem (2026-11-05) |
 | 41 | Edit route: klik bod vybere (Remove / Delete), průchozí body (ručně upravené a z plánovače) | hotovo, potvrzeno uživatelem (2026-11-07) |
 | 42 | Úhel odbočky z větví křižovatky na mapě místo z čáry trasy | hotovo, testy 220/220 na Linuxu (2026-11-10), oprava ověřena uživatelem |
 | 43 | Úzké rozcestí: větve pod 10° sloučit jen u čar ležících přes sebe (5–30 m) | hotovo, potvrzeno uživatelem (2026-11-10) |
-| 45 | Pokyn přímo na křižovatce, kterou trasa projíždí; směry větví v 5/10/20 m (největší úhel); oprava „T“ na okraji dlaždice | implementováno na PC bez Node.js, ověřeno v headless Chrome; sady na Linuxu upraveny (2026-11-14, 229/229); čeká na test uživatele; vlastní testy pravidel cyklu 45 chybí (TODO) |
+| 45 | Pokyn přímo na křižovatce, kterou trasa projíždí; směry větví v 5/10/20 m (největší úhel); oprava „T“ na okraji dlaždice | implementováno na PC bez Node.js, ověřeno v headless Chrome; sady na Linuxu upraveny (2026-11-14, 229/229); potvrzeno uživatelem (2026-12-17); vlastní testy pravidel doplněny 2026-12-17 |
 | 44 | Výstup ve formátu Suunto Routeplanner podle vzoru od uživatele (nahrazuje test51) | implementováno na PC bez Node.js; testy uloženého formátu na Linuxu upraveny a doplněny (2026-11-14, 229/229); čeká na test uživatele (hodinky) |
-| 46 | Fork / Bear sensitivity v Settings (Low / Normal / High = 40 / 60 / 75°), každou větev řídí nejvýš jedna citlivost | implementováno na PC bez Node.js, ověřeno v headless Chrome; sady na Linuxu procházejí (2026-11-14), vlastní test citlivosti chybí; čeká na test uživatele |
+| 46 | Fork / Bear sensitivity v Settings (Low / Normal / High = 40 / 60 / 75°), každou větev řídí nejvýš jedna citlivost | implementováno na PC bez Node.js, ověřeno v headless Chrome; sady na Linuxu procházejí (2026-11-14), vlastní test citlivosti chybí; zrušeno cyklem 65 |
 | 47 | Výběr větve trasy v křižovatce podle směru trasy v 10 a 20 m (oprava Keep right → Keep left, Brno 2026-11-13) | hotovo, potvrzeno uživatelem (2026-11-13, i Okruh 12 km); sady na Linuxu procházejí (2026-11-14) |
-| 48 | Výstup bez doprovodných „Waypoint N“ k odbočkám (Route waypoints jen body zájmu) | implementováno, ověřeno v headless Chrome; testy na Linuxu (2026-11-14); čeká na potvrzení uživatele |
+| 48 | Výstup bez doprovodných „Waypoint N“ k odbočkám (Route waypoints jen body zájmu) | implementováno, ověřeno v headless Chrome; testy na Linuxu (2026-11-14); potvrzeno uživatelem (2026-12-17) |
 | 49 | Volba Settings → Saved file: Crossroads hned za každou odbočkou (pokus pro pole vzdálenosti k POI) | implementováno, ověřeno v headless Chrome; čeká na test uživatele na hodinkách |
-| 50 | Volba Settings → Saved file: Write waypointIndices (Begin, odbočky, body zájmu, End; vypnuto = bez sekce, výchozí) | implementováno, ověřeno v headless Chrome; test na Linuxu (2026-11-14); čeká na potvrzení uživatele |
-| 51 | Klička: dvojice pokynů na opačné strany blíž než rozestup → oba (dá-li se splést), jinak žádný | implementováno, ověřeno v headless Chrome na 13 trasách; sady na Linuxu procházejí (2026-11-14), vlastní test kliček chybí; čeká na test uživatele |
+| 50 | Volba Settings → Saved file: Write waypointIndices (Begin, odbočky, body zájmu, End; vypnuto = bez sekce, výchozí) | implementováno, ověřeno v headless Chrome; test na Linuxu (2026-11-14); potvrzeno uživatelem (2026-12-17) |
+| 51 | Klička: dvojice pokynů na opačné strany blíž než rozestup → oba (dá-li se splést), jinak žádný | implementováno, ověřeno v headless Chrome na 13 trasách; sady na Linuxu procházejí (2026-11-14), testy kliček doplněny 2026-11-20; potvrzeno uživatelem (2026-12-17) |
 | 52 | Crossroads ke každé odbočce z generátoru s vlastním předstihem od křižovatky (Settings → Generate turns), pořadí v souboru podle trasy | implementováno, ověřeno v headless Chrome; testy na Linuxu (2026-11-14); čeká na test uživatele na hodinkách |
 | – | Regresní testy na Linuxu po změnách z Windows (cykly 44–52): sady upraveny a doplněny | hotovo (2026-11-14), 229/229; čeká na potvrzení uživatele |
-| 53 | Odlišení vygenerovaných Crossroads na mapě (menší, potlačené, pod ostatními; odznak na odbočce při 0 m), ruční úprava = uživatelův bod | implementováno (v78), testy 232/232; čeká na test uživatele |
-| 54 | Crossroads podřízená odbočce: nebrání odbočkám; vygenerovaná se nevytvoří do 20 m za předchozím waypointem ani před ním | implementováno (v79), testy 236/236; čeká na test uživatele |
-| 55 | Seznam waypointů: vzdálenost od startu, od předchozí odbočky, od předchozího waypointu (ne odbočky), výška | implementováno (v80), testy 237/237; čeká na test uživatele |
-| 56 | Přichycení waypointů na trasu při otevření (do 20 m od čáry, Settings → Opening a file), Snap to the route na čáru (nový bod trasy), červené označení bodů mimo trasu | implementováno (v81), čeká na test uživatele |
+| 53 | Odlišení vygenerovaných Crossroads na mapě (menší, potlačené, pod ostatními; odznak na odbočce při 0 m), ruční úprava = uživatelův bod | implementováno (v78), testy 232/232; potvrzeno uživatelem (2026-12-17) |
+| 54 | Crossroads podřízená odbočce: nebrání odbočkám; vygenerovaná se nevytvoří do 20 m za předchozím waypointem ani před ním | implementováno (v79), testy 236/236; potvrzeno uživatelem (2026-12-17) |
+| 55 | Seznam waypointů: vzdálenost od startu, od předchozí odbočky, od předchozího waypointu (ne odbočky), výška | implementováno (v80), testy 237/237; potvrzeno uživatelem (2026-12-17) |
+| 56 | Přichycení waypointů na trasu při otevření (do 20 m od čáry, Settings → Opening a file), Snap to the route na čáru (nový bod trasy), červené označení bodů mimo trasu | implementováno (v81), potvrzeno uživatelem (2026-12-17) |
 | 57 | Kurzor přesýpací hodiny, když aplikace pracuje (wait při otevírání souboru, progress při čekání na síť) | hotovo, potvrzeno uživatelem (2026-11-14) |
 | 58 | Přichycení trasy k cestám (Snap to roads): map matching po síti z dlaždic / Overpass, náhrada tvarem cest, nepřichycené části červeně; tlačítko + Settings (při otevření, max. 25 m) | hotovo, potvrzeno uživatelem (2026-11-14) |
 | 59 | Přesýpací hodiny (wait) i při výpočtu Generate turns a Snap to roads | hotovo, potvrzeno uživatelem (2026-11-14) |
 | 60 | Bez hlášky o převodu souboru při otevření (převod a *Modified* zůstávají) | hotovo, potvrzeno uživatelem (2026-11-14) |
-| 61 | Víc waypointů na jednom místě: sbalená ikona s počtem, po kliknutí V / kruh panelů s číslem průchodu a ikonou | implementováno (v87); dvě na místě potvrzeny, víc čeká na test |
+| 61 | Víc waypointů na jednom místě: sbalená ikona s počtem, po kliknutí V / kruh panelů s číslem průchodu a ikonou | implementováno (v87); potvrzeno uživatelem (2026-12-17) |
 | 62 | Settings → Debug turns: pod editorem waypointu na trase výřez s křižovatkami, jak je vidí generátor, úhly, rozhodující pravidlo a osud kandidáta v Generate turns; Copy report, Download SVG | hotovo, potvrzeno uživatelem (2026-11-17) |
 | 63 | Druhý průchod křižovatkou u krátké odbočky tam a zpět (úseky trasy končí přímo v křižovatce): průchod končí, kde trasa opustí kruh 15 m | hotovo, potvrzeno uživatelem (2026-11-17, odbočka vznikne); uzavřeno uživatelem 2026-11-20 (test na hodinkách až jindy) |
-| 64 | Měřítko mapy vlevo dole (metrické) | implementováno (v90), čeká na test uživatele |
-| 65 | Pokyny podle 8 sektorů po 45° (pravidla uživatele), zmírnění hranic o 7,5°, zrušení Fork / Bear sensitivity; sektory v Debug turns; v92 úhel mediánem, v B/H rozcestí místo Bear / Turn | implementováno (v91, oprava v92), čeká na test uživatele |
-| 66 | Odstraněno otevření z URL (tlačítko Open URL, dialog, `?url=`, `sourceUrl`) | implementováno, ověřeno v headless Chrome; čeká na potvrzení uživatele a testy na Linuxu |
+| 64 | Měřítko mapy vlevo dole (metrické) | implementováno (v90), potvrzeno uživatelem (2026-12-17) |
+| 65 | Pokyny podle 8 sektorů po 45° (pravidla uživatele), zmírnění hranic o 7,5°, zrušení Fork / Bear sensitivity; sektory v Debug turns; v92 úhel mediánem, v B/H rozcestí místo Bear / Turn | implementováno (v91, oprava v92), potvrzeno uživatelem (2026-12-17) |
+| 66 | Odstraněno otevření z URL (tlačítko Open URL, dialog, `?url=`, `sourceUrl`) | implementováno, ověřeno v headless Chrome; potvrzeno uživatelem (2026-12-17) |
 | 67 | Export FIT – kurz pro Garmin s odbočkami a body zájmu (tlačítko v panelu, Settings → sport a rychlost) | implementováno, ověřeno dekodérem FIT SDK; **potvrzeno uživatelem** – přes USB hodinky Garmin ukazují naše odbočky (ikona, vzdálenost); Garmin Connect je při importu zahazuje; celá trasa při běhu čeká |
 | 68 | Verze v liště aktualizace („v96 → v97“) a dole v Settings | implementováno (v97), testy 298/298; verze v Settings potvrzena uživatelem, lišta se ověří při další aktualizaci |
 | 69 | Reverse route – obrácení trasy, přegenerování odboček a Crossroads, „ reversed“ v názvu, Save do nového souboru | implementováno (v98), testy 306/306; **potvrzeno uživatelem** (2026-11-19) |
-| 70 | Menu File / Route v horní liště místo tlačítek Open, New route a tlačítek v panelu souboru; Save zůstává v liště, Close v menu i křížek v panelu | implementováno (v99), testy 313/313; čeká na test uživatele |
-| 72 | Kontrola jednoznačnosti pokynu (model vnímání: směry v 5 m proti příjezdu v 5 m): diagnostika v Debug turns (v104), nápravy – bez pokynu, je-li trasa nejméně zalomená a ostatní cesty aspoň 60° stranou; doplnit chybějící pokyn (v105) | implementováno (v105), testy 323/323; čeká na test uživatele |
-| 71 | Křižovatka na souběžné cestě vedle trasy se nepočítá (uzel > 1 m od čáry, jeho větev se od trasy vzdaluje); rozcestí hned u otočky: průchod rozdělený vrcholem, U-turn i pokyn na křižovatce bez ohledu na rozestup | implementováno (v100), testy 318/318; doplněna otočka přímo v uzlu (v101), testy 321/321; šipka pokynu za otočkou (v102); Snap to roads bez přejetí a návratu (v103); čeká na test uživatele |
+| 70 | Menu File / Route v horní liště místo tlačítek Open, New route a tlačítek v panelu souboru; Save zůstává v liště, Close v menu i křížek v panelu | implementováno (v99), testy 313/313; potvrzeno uživatelem (2026-12-17) |
+| 72 | Kontrola jednoznačnosti pokynu (model vnímání: směry v 5 m proti příjezdu v 5 m): diagnostika v Debug turns (v104), nápravy – bez pokynu, je-li trasa nejméně zalomená a ostatní cesty aspoň 60° stranou; doplnit chybějící pokyn (v105) | implementováno (v105), testy 323/323; potvrzeno uživatelem (2026-12-17) |
+| 71 | Křižovatka na souběžné cestě vedle trasy se nepočítá (uzel > 1 m od čáry, jeho větev se od trasy vzdaluje); rozcestí hned u otočky: průchod rozdělený vrcholem, U-turn i pokyn na křižovatce bez ohledu na rozestup | implementováno (v100), testy 318/318; doplněna otočka přímo v uzlu (v101), testy 321/321; šipka pokynu za otočkou (v102); Snap to roads bez přejetí a návratu (v103); potvrzeno uživatelem (2026-12-17) |
 | 73 | Šipky ↓ / ↑ = další / předchozí odbočka; zámek pozice panelu po posunu uživatelem k editoru / Debug turns (v106) | potvrzeno uživatelem (šipky 2026-11-20, zámek panelu 2026-11-21) |
 | 74 | U-turn na křižovatce jen zpět po téže cestě; otočka v uzlu po jiné cestě = Sharp (varianta B, v107) | potvrzeno uživatelem (2026-11-21) |
-| 75 | Minimum spacing výchozí 0 m; jedno místo = 4 m (sloučení, zóna bodu zájmu), klička 15 m (v108) | implementováno, testy 340/340; dvojice 4,7 m řešena cyklem 76 (varianta C); čeká na test uživatele |
-| 76 | Trasa vede po cestě, na které leží: větev z úhlu v 10/20 m dál než 3 m od trasy (5 m od uzlu) a jiná do 1 m → ta jiná (v109) | implementováno, testy 341/341; čeká na test uživatele |
+| 75 | Minimum spacing výchozí 0 m; jedno místo = 4 m (sloučení, zóna bodu zájmu), klička 15 m (v108) | implementováno, testy 340/340; dvojice 4,7 m řešena cyklem 76 (varianta C); potvrzeno uživatelem (2026-12-17) |
+| 76 | Trasa vede po cestě, na které leží: větev z úhlu v 10/20 m dál než 3 m od trasy (5 m od uzlu) a jiná do 1 m → ta jiná (v109) | potvrzeno uživatelem (2026-12-17), testy 341/341 |
 | 77 | Narrow fork angle v Settings (výchozí 25°): v sektoru A je rozcestím i jiná cesta vpřed do tohoto úhlu od trasy (v110) | potvrzeno uživatelem (2026-11-21) |
 | 78 | Go to: souřadnice nebo km po trase (tlačítko na mapě, Ctrl+G), kroužek na místě, výběr waypointu do 5 m (v111) | potvrzeno uživatelem (2026-11-21) |
 | 79 | Begin / End: ikony se symboly ▶ a vlaječka místo písmen S / F, záložní popisky Begin / End (v112) | potvrzeno uživatelem (2026-11-21) |
@@ -108,9 +108,9 @@ potvrzení od uživatele → další cyklus.
 | 93 | Výškový profil: plynulá barva podle strmosti (modrá – modrozelená – zelená – žlutá – červená od 20 %) zprůměrovaná přes ±3 px grafu, bez legendy; nové snímky README (v126) | potvrzeno uživatelem (2026-11-28), testy 446/446 |
 | 94 | Měřítko mapy nad atribucí, když se vedle ní nevejde (na telefonu po Generate turns nebo s OpenTopoMap zmizelo), v127 | potvrzeno uživatelem (2026-11-28), testy 448/448 |
 | 95 | Mapa po spuštění tam, kde ji uživatel opustil: výškový profil obnovené trasy se při startu ukáže se zachovaným středem, posun pod 1 px (zaokrouhlení Leafletu) se neukládá (v128) | potvrzeno uživatelem (2026-12-17), testy 456/456 |
-| 96 | README (EN i CZ): obecné GPX, FIT / Garmin a GPX pro Suunto jako tři rovnocenné druhy souborů, obecný Quick start, samostatné oddíly (jen dokumentace, v128) | čeká na potvrzení uživatele |
-| 97 | Texty v aplikaci bez přednosti Suunta: popis v manifestu, název trasy, varování u waypointů mimo trasu i pro Export FIT; nové snímky README (v129) | čeká na test uživatele, testy 457/457 |
-| 98 | README a texty aplikace: rozlišené obecné GPX, GPX upravené pro Suunto a FIT; Suunto jen tam, kde je nutné (v130) | čeká na test uživatele, testy 457/457 |
+| 96 | README (EN i CZ): obecné GPX, FIT / Garmin a GPX pro Suunto jako tři rovnocenné druhy souborů, obecný Quick start, samostatné oddíly (jen dokumentace, v128) | nahrazeno cyklem 98 |
+| 97 | Texty v aplikaci bez přednosti Suunta: popis v manifestu, název trasy, varování u waypointů mimo trasu i pro Export FIT; nové snímky README (v129) | nahrazeno cyklem 98, testy 457/457 |
+| 98 | README a texty aplikace: rozlišené obecné GPX, GPX upravené pro Suunto a FIT; Suunto jen tam, kde je nutné (v130) | potvrzeno uživatelem (2026-12-17), testy 457/457 |
 
 ## Deník
 ### Cyklus 0 (2026-10-16)
@@ -454,6 +454,7 @@ potvrzení od uživatele → další cyklus.
 - Ověřeno: nová sada `tests/shared.json` (19 kroků), všechny sady 180/180. `Page.getAppManifest` v Chrome 156: žádné chyby, aplikace jde nainstalovat, `shareTarget` načtený. `file_handlers` DevTools nevypisují, parser ale nehlásí chybu.
 - **Neověřeno:** skutečné sdílení na telefonu a skutečné otevření souboru na počítači. DevTools příkazy `PWA.*` na Linuxu nejsou, testy proto dostávají náhradní handle. Cache v48.
 - 2026-11-03: uživatel potvrdil sdílení na Androidu: AddTurn GPX je v seznamu *Sdílet* a sdílený soubor otevře. Otevření na počítači (*Otevřít v programu*) zatím neověřeno.
+- Počítač (Otevřít v programu) potvrzen uživatelem (2026-12-17).
 
 ### Cyklus 33 – skutečná příčina „already installed“ (2026-11-01)
 - Hlášení uživatele: AddTurn GPX a OK Trainer nejdou nainstalovat vedle sebe, oboustranně, hláška „aplikace je již nainstalována“. Dřívější závěry (cyklus 9b „zaseknutý stav Chrome“, cyklus 23 „pomohlo restartovat Chrome“) byly **mylné**, šlo jen o obcházení.
@@ -535,6 +536,7 @@ potvrzení od uživatele → další cyklus.
 - Test uživatele: odbočky na trase Okruh 12km odpovídají jeho představě o terénu, potvrzeno (2026-11-05). Uživatel testuje dál; cyklus 39 zůstává otevřený pro další hlášení.
 - Hlášení uživatele (trasa tam a zpět, cesta zpět u `49.063847`): čekal Keep right at fork, nebylo nic. Nebyla to chyba kódu, ale mezera pravidla: blízká větev se měřila jen od směru trasy (65° > 60°); dřívější pravidlo rozcestí („obě větve do ±60° od příjezdu“) by ho poznalo. Návrh: blízká i větev do 60° od příjezdu. Změní jen toto místo (testovací trasy a Okruh 12km beze změny). Test (bez úpravy selže). Všechny sady 209/209. Cache v60. Schváleno uživatelem (2026-11-05).
 - Dotaz uživatele k „Bear left“ (WP 1 trasy Route 2026-11-05, 48.967605): podle dat trasa −22°, druhá cesta −66° na téže straně → mírnější ze dvou vlevo = Bear left, podle pravidel správně; uživatel souhlasí. Vysvětlen význam pokynů (Turn / Sharp / Bear / Keep / Straight / U-turn).
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 40 – volba průchodu (2026-11-05)
 - Hlášení uživatele: waypoint na místě, kudy trasa vede tam i zpět, se vždy přiřadí k prvnímu průchodu; chce dialog.
@@ -596,6 +598,7 @@ potvrzení od uživatele → další cyklus.
 - **Neověřeno:** automatické sady (`tiles.json`: očekávané počty a polohy – nové odbočky u okruh-start/vresky-fork, předstih vresky-fork, polohy na nových bodech trasy; `passes.json`). Spustit a upravit na Linuxu.
 - Test uživatele (v67, Brno): Keep left zmizel, „asi dobrý“ (na skutečné křižovatce žádný pokyn, v terénu nejspíš nevadí). Hlášení: ikona Turn left špatně natočená. Příčina: trasa zahýbá v bodě 4, 2 m před křižovatkou z mapy; waypoint teď leží v křižovatce a `incomingBearing` bral směr posledního úseku (už po odbočení, 60° místo 143°). Oprava: příchozí směr měřený `TURN_ANGLE_WINDOW_M` (15 m) zpět po trase (platí pro všechny šipky odboček i šipku v dialogu volby průchodu). Ověřeno v headless Chrome na souboru uživatele (143°, snímek). Cache v68.
 - Test uživatele: šipka správně, chování cyklu 45 v pořádku (2026-11-11). Dotaz (Route 2026-11-11 err3, Danger 14,6 m od startu): odbočka vpravo nevznikla, protože leží blíž ke startu než Minimum spacing (15 m; vynechání kandidátů u začátku/konce + ochrana Begin). Návrh oddělit odstup od startu/cíle (např. 5 m) uživatel **nechce**: Minimum spacing zůstává jedno pro všechno (15 m je rozumné minimum kvůli chybě GNSS a mapových podkladů, i když selhává u hustých odboček).
+- Potvrzeno uživatelem (2026-12-17).
 
 
 ### Cyklus 46 – citlivost rozcestí a Bear v Settings (2026-11-12)
@@ -613,6 +616,7 @@ potvrzení od uživatele → další cyklus.
 - Rozhodnutí uživatele: doprovodné body „Waypoint N“ (typ Waypoint, Auto-generated) ke každé odbočce z cyklu 44 nejsou potřeba, na hodinky neměly vliv → nezapisovat.
 - `toRoutePlannerFormat`: *Route waypoints* = jen body zájmu, `waypointIndices` = Begin, body zájmu, End. Zahazování doprovodných bodů při otevření zůstává (starší soubory se otevřou jako změněné). README EN/CZ (Formát souboru, Otevírání souborů). Cache v71.
 - Ověřeno v headless Chrome: soubor ve starém tvaru (3 odbočky + 3× Waypoint N + Water_point) → otevře se jako změněný; uložený text má Turn guidance waypoints, v Route waypoints jen Water_point, indices `0,26,48`; znovu otevřený uložený soubor je nezměněný. Testy na Linuxu, které kontrolují uložený text, čekají na úpravu.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 49 – Crossroads ke každé odbočce (2026-11-13)
 - Pokus uživatele: na místo každé odbočky ještě waypoint typu Crossroads se stejným názvem → pole „vzdálenost k POI / waypointu“ by mohlo ukazovat další odbočku a TbT fungovat dál. Zadání: zaškrtávací volba v nastavení; při zapnutí v GPX hned za odbočkou `<wpt …><name>Turn left</name><type>Crossroads</type></wpt>`.
@@ -625,11 +629,13 @@ potvrzení od uživatele → další cyklus.
 - `outputSettings().waypointIndices`, `toRoutePlannerFormat` (indexy i z `turns`, řádek jen při zapnuté volbě), Settings → Saved file (druhá zaškrtávací volba, pořadí volba + vysvětlení). README EN/CZ. Cache v74.
 - Ověřeno v headless Chrome (soubor se 3 odbočkami, doprovodnými Crossroads, Water_point a 2 uživatelskými Crossroads): zapnuto → `0,1,11,16,26,38,48` (odbočky 1, 11, 16; uživatelská Crossroads na 16; body zájmu 26, 38), vypnuto → bez sekce; všechny kombinace s volbou Crossroads se znovu otevřou nezměněné; výchozí obě vypnuté. UI na šířce 400 px.
 - Pozor: výchozí výstup se změnil (dřív sekce vždy) – testy na Linuxu kontrolující uložený text upravit.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 51 – kličky (2026-11-13)
 - Měření hranice 5 → 8 / 10 m a směrů 10/20/30 m (DESIGN.md → „Měření …“), kontrola míst uživatelem (`samples/_MERENI_2026-11-13/`): hranice zůstává 5 m; u kličky Brno Test 1 chce uživatel oba pokyny, nebo žádný – dnes jen jeden. Volba uživatele: pravidlo c) podle situace.
 - `JOG_MAX_DEG` = 30, `junctionTurn` vrací i `inB` a `straight`, v `computeTurns` párování dvojic (`pairAt`, `drop`, skupina kandidátů do 2 m). Napoprvé dvojice s dvěma uzly jedné křižovatky (Brno---work 72 m) spárovala nevybraný uzel a rozcestí v kličce se zahodilo – opraveno (skupina, rozcestí = oba). README EN/CZ. Cache v75.
 - Ověřeno: viz DESIGN.md. Uživatel případně commit zruší.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 52 – Crossroads s předstihem (2026-11-13)
 - Výsledek uživatele: Crossroads na stejném místě jako odbočka (cyklus 49) na hodinkách bez efektu. Požadavek: volba předstihu Crossroads; když má odbočka větší předstih, je v souboru před Crossroads, a naopak. Upřesnění: předstih od křižovatky.
@@ -656,18 +662,21 @@ potvrzení od uživatele → další cyklus.
 - Podrobnosti: DESIGN.md → „Zobrazení vygenerovaných křižovatek“. README EN/CZ (tabulka barev, odstavec o Crossroads). Cache v78.
 - Testy: 3 nové kroky v generator.json (0 m: skrytá značka, odznak, klik vybere odbočku, seznam, výběr ze seznamu; 20 m: vlastní značka 22 px pod odbočkou; ruční úprava názvu a přesun → uživatelův bod, Generate ho nechá), hláška při změně jen křižovatek. Všechny sady 232/232. Vzhled zkontrolován na snímcích (headless Chrome).
 - Otevřené: uživatelova křižovatka na místě odbočky (0 m) chrání okolí jako každý zachovaný waypoint → další Generate turns tu odbočku smaže. Vyřešeno cyklem 54.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 54 – Crossroads jen tam, kde ji hodinky potřebují (2026-11-14)
 - Podnět uživatele: ve městě s hustými odbočkami může vygenerovaná Crossroads vyjít těsně za předchozí křižovatkou nebo před ni. Pole hodinek ukazuje vzdálenost k odbočce správně samo na posledních 20 m (pevný dosah upozornění Suunta), tam Crossroads netřeba.
 - Rozhodnutí uživatele: (1) odbočce nikdy nebrání žádná Crossroads, ani uživatelova (řeší otevřenou otázku z cyklu 53); (2) vygenerovaná Crossroads se nevytvoří, když by ležela nejvýš 20 m po trase za předchozím waypointem (odbočka, bod zájmu, uživatelova Crossroads, Begin), nebo před ním – varianta „negenerovat“, ne posun; měřeno ke Crossroads (ne k odbočce); 20 m pevně, ne v Settings.
 - Implementace: `CROSS_FIELD_M`, `keptAt[].cross / auto`, `protects` a `barrier` bez Crossroads, `marks` v `computeTurns` (i waypoint na místě odbočky, aby uživatelova Crossroads při 0 m nedostala dvojnici). Nápověda v Settings, README EN/CZ, DESIGN.md. Cache v79.
 - Testy (generator.json, 4 nové kroky, 1 upravený): Vracov 5km s předstihem 470 m – odbočky 17 m za předchozí a 49 m před ní bez Crossroads, ostatních 5 s ní; Begin 18 m / 23 m; bod zájmu 19,9 m / 20,2 m; uživatelova Crossroads na místě odbočky odbočku nesmaže (dřív 7 → 6) a nevznikne druhá. Všechny sady 236/236.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 55 – vzdálenosti a výška v seznamu waypointů (2026-11-14)
 - Požadavek uživatele (před testy na hodinkách): u každé položky seznamu vzdálenost od startu, od předchozí odbočky, od předchozího jiného waypointu a nadmořská výška.
 - Upřesnění uživatele: „jiný waypoint“ = předchozí waypoint, který není odbočka (bod zájmu, Crossroads i vygenerovaná, obecný Waypoint); Begin se nepočítá, chybí-li předchozí, ukáže se `---`; údaje vždy.
 - `wptMetrics()`: vzdálenosti po trase v pořadí seznamu (`pos` → m, i víc čar za sebou), Begin 0, End celková délka; odbočka = `typeCat` „turn“ (i kruhové objezdy, rovně, otočka); výška z bodu trasy, jinak z waypointu, zaokrouhlená; waypoint mimo bod trasy jen „off the route · alt.“ a do předchozích se nepočítá. Řádek `.wdist` pod názvem, každý údaj nezalomitelný. README EN/CZ. Cache v80.
 - Test (editing.json): saved-test51 + Café na bodu 5 + bod mimo trasu, hodnoty proti vzdálenostem spočítaným z bodů trasy. Všechny sady 237/237. Vzhled na snímku (počítač, telefon).
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 56 – waypointy blízko trasy na trasu (2026-11-14)
 - Podnět kolegy uživatele (soubor z UTMB): POI na mapě leží na trase, ve skutečnosti kousek vedle → hodinky ho ignorují. Stažený `samples/UTMB_2026_25e2a492e6.gpx` (LiveTrail) waypointy nemá (14 084 `trkpt`, souřadnice s plovoucím šumem `45.923519999999996`), chybu z něj ověřit nešlo.
@@ -678,6 +687,7 @@ potvrzení od uživatele → další cyklus.
 - Pozn.: uložený formát Routeplanneru má waypointy ve skupinách (odbočky, pak body zájmu), takže pořadí odbočky vůči bodu zájmu v souboru neplatí; volba průchodu pro bod mimo trasu je v takovém souboru jen přibližná (nejbližší, nebo mezi sousedy ve skupině).
 - Testy: nová sada `snap.json` (11 kroků), `clicks.json` upraveno (tlačítko *Snap to the route*, nový bod trasy), `generator.json` (seznam polí generátoru v Settings bez `set-snap`). Všechny sady 248/248. Cache v81.
 - Další krok (požadavek uživatele 2026-11-14): přichycení importované trasy (záznam GNSS, např. UTMB) k mapě, aby generátor odboček pracoval s cestami z mapy – viz TODO.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 57 – přesýpací hodiny (2026-11-14)
 - Požadavek uživatele (z TODO): kurzor myši jako přesýpací hodiny, když aplikace pracuje. Test cyklu 56 proběhne později.
@@ -717,6 +727,7 @@ potvrzení od uživatele → další cyklus.
 - Rozhodnutí Claude: rameno 58 px, V ±40° od svislice (±30° bylo moc úzké), u kruhu poloměr tak, aby středy sousedních panelů byly aspoň 58 px od sebe (9 waypointů → 85 px); panel s číslem = bílý štítek s číslem a barevným kolečkem ikony, bez čísla jen kolečko; velikost v pixelech nezávislá na přiblížení.
 - Testy: nová sada `stars.json` (10 kroků), `categories.json` (barvy značek: skupinu před čtením rozbalit, vzorek `roundabouts-and-pois.gpx` má dvě odbočky na kruhovém objezdu tam a zpět). Runner: volitelný klíč kroku `shot` (snímek PNG pro ruční kontrolu). Všechny sady 279/279. Cache v86.
 - Test uživatele (2026-11-14): pro dvě odbočky na jednom místě funguje dobře, víc zatím nezkoušel. Výhrada: kolečko „balíčku“ v pozadí působí větší než to v popředí → odebráno, zůstává jen tmavé kolečko s počtem (v87).
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 62 – Debug turns (2026-11-17)
 - Podnět uživatele: hlášení chybějící TbT instrukce od jiného uživatele (snímek mapy, bez souřadnic). Místo dohledávání míst dát uživatelům rozbor jako dřív SVG „Brno Test 1 – bod 9“ (`docs/dev/img/brno-test1-bod9.svg`): Settings → checkbox *Debug turns* (výchozí vypnuto), po kliknutí na odbočku výřez vektorové mapy s trasou a úhly v postranním panelu.
@@ -740,6 +751,7 @@ potvrzení od uživatele → další cyklus.
 - Požadavek uživatele: přidat do mapy měřítko („velmi to zpřehlední zobrazení“).
 - Rozhodnutí Claude (bez dotazu, běžné volby): `L.control.scale` vlevo dole (pravý dolní roh má atribuce, levý byl volný), jen metrické, šířka nejvýš 120 px; klik na měřítko nepropadne do mapy (`disableClickPropagation` – Leaflet to u měřítka sám nedělá a klik na trasu přidává waypoint). Na telefonu sedí nad sbaleným spodním panelem díky dosavadnímu posunu `.leaflet-bottom`.
 - Testy: `clicks.json` +2 kroky; všechny sady 299/299. Cache v90.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 65 – pokyny podle sektorů (2026-11-17)
 - Požadavek uživatele: revize kritérií TbT podle obrázku 8 sektorů po 45° (otočených o 22,5°) a jeho shrnutí pravidel (E→A, E→B/H, E→C/G, E→D/F, E→E). Porovnání se stávajícími pravidly a 8 otázek; odpovědi: (1) rovně (A) žádné pokyny, Keep/Bear v zaužívaném významu; (2) úzké rozcestí v A → Keep; (3) T-křižovatka → Turn; (4) souměrné Y → Keep; (5) dvě cesty ve stejném sektoru – rozlišit ostřejší jako dosud; (6) Fork / Bear sensitivity zrušit; (7) hranice zmírnit; (8) otočka mimo křižovatku beze změny.
@@ -747,6 +759,7 @@ potvrzení od uživatele → další cyklus.
 - Implementace: `SECTOR_DEG`, `SECTOR_TOL_DEG`, `sectorLevel`, `sectorName`, `inSector`, `sectorType`; `turnInstruction(e, inB, J, match, why)` bez citlivosti, pravidla v `at(k)`, sousední sektor u hranice; `junctionTurn` / `computeTurns` / `suggestType` bez `sens`; Settings bez Fork / Bear sensitivity (uložené hodnoty se ignorují); Debug turns se sektory.
 - Testy: `tiles.json` modelové křižovatky přepsány na tabulku sektorů (16 případů + bez dat), Okruh / Vracov / Vřesky podle nových pravidel; `generator.json` typy podle sektorů, Crossroads na nových pozicích odboček Vracov 5km (1944, 2481, 3236, 4533 m), rozestup na Vracov 5,5 km; `settings.json` (Vracov 5,5 km, uložené nastavení bez fork/bear); `debug.json` (sektory v obrázku, „none needed“ na rovné trase, rozestup 30 m na okruh-uturn: Turn right × U-turn), `roadsnap.json` (5 odboček). Všechny sady 299/299. Cache v91.
 - Hlášení uživatele (UTMB 46,2 km): „Bear right“ tam, kde čekal nic nebo Keep left. Rozbor a oprava (v92): úhel z mapy jako medián dvojic 5/10/20 m místo maxima z 9 kombinací; v B/H je jiná cesta v A, ve stejném i v protějším sektoru rozcestím (Keep na stranu trasy), cesty po obou stranách → Bear. Na místě teď J1 Keep left, J2 nic. Srovnání v91 × v92 na 16 trasách: 68 → 60 pokynů (DESIGN.md). Testy: `tiles.json` modelové křižovatky (Keep místo Bear / Turn ve stejném sektoru, trasa mezi cestami → Bear, medián), Vracov 5,5 km bod 18 Keep right. Cache v92.
+- Potvrzeno uživatelem (2026-12-17).
 
 
 ### Cyklus 66 – bez otevření z URL (2026-11-18)
@@ -754,6 +767,7 @@ potvrzení od uživatele → další cyklus.
 - README EN/CZ: doporučený postup krok 3 – sdílený odkaz otevřít v prohlížeči (stáhne `.gpx`) a soubor otevřít přes Open / Sdílet; odebrány odrážky Open URL a `?url=`, lišta, Data a soukromí. Cache v93.
 - Testy: aplikace `openFromUrl` už nemá, ale testy ji používají k načtení souboru (~65×) → `tests/run.mjs` ji vkládá do stránky (fetch + `openText`, název souboru z adresy). Z `busy.json` odebrán krok „neplatná adresa“, krok 1 přejmenován; `offline.json` krok 4 přejmenován. Bez Node.js nespuštěno – ověřit na Linuxu.
 - Ověřeno v headless Chrome: start s `?url=…` → nic se nestahuje, tlačítko a dialog nejsou, lišta Open / New route / Save, otevření souboru funguje, konzole bez chyb.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 67 – export do FIT pro Garmin (2026-11-18)
 - Požadavek uživatele: uložit trasu s odbočkami ve formátu FIT pro hodinky Garmin. Upřesnění: tlačítko *Export FIT* v panelu; sport a rychlost v Settings (výchozí běh, 10 km/h); odbočky i body zájmu.
@@ -778,6 +792,7 @@ potvrzení od uživatele → další cyklus.
 - Lišta: `File ▾ | Route ▾ | Undo | Redo | Save | ⚙ | panel`. Na telefonu menu bez šipky, ostatní tlačítka jen ikony; vejde se od 320 px.
 - Implementace: viz DESIGN.md (cyklus 70). Položky menu jsou tlačítka s původními id (`btn-new`, `btn-open`, `btn-fit`, `btn-snap-roads`, `btn-generate`, `btn-edit-route`, `btn-reverse`) a nová `menu-save`, `btn-save-as`, `btn-close`; posluchače jednou při startu, stav v `updateMenus` (volá `renderPanel`, `renderGenButton`, `updateSaveButton` a otevření menu). Z panelu souboru zmizel blok `file-actions`, průběh `gen-progress` zůstal. README EN/CZ (lišta, odkazy *File → …*, *Route → …*), nápověda v Settings u Snap to roads, hláška u sdílení bez souboru. Cache v99.
 - Testy: nová sada `tests/menus.json` (7 kroků: položky bez souboru a se souborem, přepínání a zavírání, klávesnice, zaškrtnutí Edit route, klik do mapy jen zavře menu, Close souboru i plánování, telefon 320 px); upraveny `roadsnap.json` (pořadí v menu Route), `generator.json`, `reverse.json`, `routeedit.json` (`aria-checked`), `planner.json`, `shared.json` (text hlášky). Celá sada **313/313**. Snímky na 1200 a 360 px.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Úklid TODO a test kliček (2026-11-20)
 - Uživatel uzavřel cyklus 63 (GPX i FIT jsou správně, problém hodinek neopravíme, test na hodinkách až jindy), sledování falešných Keep left/right (podle jeho zkoušek OK) a úkol s časovým limitem pro `openFromUrl` (otevření z URL zrušeno cyklem 66).
@@ -794,6 +809,7 @@ potvrzení od uživatele → další cyklus.
 - **Doplnění (v101):** test uživatele na upravené trase s vrcholem otočky přímo v uzlu – Keep left chyběl (ne kvůli rozestupu: obě poloviny průchodu měly k vrcholu 0 m a zahodily se); ruční klik dal Bear left jen z úhlu čáry. Návrh Claude přijat: cesta zpět se posoudí, jako by trasa přijela z druhé strany cesty, po které do uzlu dojela (ta je jiná cesta) → Keep left at fork; umístění 4 m za otočkou (návrh uživatele, rozlišení GNSS). `backAtTip`, `TIP_GAP_M`, `suggestType`, Debug turns („route came in, now another way“). Fixture `bzenec-err1-tip-at-node.gpx`, `tiles.json` +3 kroky (skutečné dlaždice, Debug turns, model: jiná cesta → Keep left, stejná cesta → Keep right, T → jen U-turn). Srovnání HEAD × v101 na 22 trasách: změna jen u této trasy. Cache v101. Všechny sady **321/321**.
 - **Oprava šipky (v102):** uživatel (screenshot Na Luži) – Keep left at fork vygenerován správně, ale šipka natočená podle cesty tam: `incomingBearing` měřil příjezd 15 m zpět přes vrchol otočky. Měření teď končí na otočce (úsek proti příjezdu ≥ 150°). Testy: kontrola šipky v obou krocích Bzenec (bez opravy −171° a −148°). Cache v102.
 - **Oprava Snap to roads (v103):** uživatel – podivný U-turn na UTMB 3,93 km. Klička vznikla při přichycení (přejetí uzlu o 9 m a návrat po téže čáře, dvě čáry přes sebe spojené jen v uzlu), surový záznam ji nemá. `snapRouteText` nově vynechá vrchol takového přejetí (`ROAD_SPIKE_ON_DEG`). UTMB: 41 bodů méně, jediná změna v pokynech je zmizelý U-turn. Test `roadsnap.json` +1 krok (fixture `utmb-3.9km.gpx`, 4 dlaždice OpenFreeMap; bez opravy U-turn na 392 m). Cache v103. Všechny sady **322/322**.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 72 – kontrola jednoznačnosti pokynu, zatím diagnostika (2026-11-20)
 - Podnět uživatele: UTMB 172,6 km – *Turn right* na křižovatce v zatáčce, kde odbočka „doprava“ je pro jdoucího pokračováním zatáčky a *Turn right* by vztáhl k ostřejší cestě. Data mapy: příjezd po tracku, track pokračuje ostře doprava, trasa přechází na pěšinu. Uživatel nechce rozlišovat druh cesty. Můj návrh (ignorovat opačnou stranu při stočeném příjezdu) nahradil konceptem konečné kontroly jednoznačnosti; postup (nejdřív diagnostika, přehled, pak nápravy) schválen.
@@ -802,6 +818,7 @@ potvrzení od uživatele → další cyklus.
 - Test: `tiles.json` +1 krok (modelové křižovatky: zatáčka UTMB 172,6 km → unneeded, rovné „T“ → ok, dvě cesty vpravo → confusable, chybějící pokyn → missing; řádek v Debug turns); `debug.json` – text křižovatky hledá řádky podle obsahu, kontroluje i řádek kontroly.
 - **Nápravy (v105, rozhodnutí uživatele 2026-11-20):** kontrolní místa – Vracov 3,24 km a UTMB 172,6 km bez pokynu, UTMB 51,8 km nic, UTMB 4,11 km (výjezd z kruhového objezdu) Turn right. Nižší náskok sám nestačí (úzká rozcestí, ramena „T“) → pravidlo „bez pokynu“: trasa nejméně zalomená, nejvýš 67,5°, aspoň 20° před další, ostatní aspoň 60° stranou (uživatel zvolil 60° ze 60 / 45°); *missing* → doplnit pokyn podle vnímaného úhlu; *confusable* a ostatní *unneeded* jen diagnostika. Kruhové objezdy uživatel řešit nechce (TODO zamítnuto). Implementace v `turnCheck` (`remedy`) a `junctionTurn` (typ a dovětek pravidla), Debug turns (*dropped* / *added*). README EN/CZ (odstavec „Check of the instruction“). Cache v105.
 - Dopad na 23 trasách: UTMB −26 / +2 (dva Turn right dřív potlačené rozestupem kvůli zmizelému sousedovi), Brno---work −2, Test-042 −1 (Left turn 1,45 km, trasa −67°), Vracov 5km −1 (3,24 km); ostatní beze změny – podrobně v DESIGN.md. Testy přizpůsobeny (Vracov 5km má 3 odbočky, vracov-5.5km 4, kontrola s nápravami). Uklizeny pomocné soubory `chk2.js` / `chk2.json`, které jsem omylem nechal v kořeni projektu.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 73 – šipky mezi odbočkami a zámek pozice panelu (2026-11-20)
 - Požadavek uživatele (lepší obsluha): šipka dolů / nahoru = další / předchozí odbočka, v seznamu udržet vybranou vidět; posune-li uživatel panel na editor nebo Debug turns, pozice panelu se drží i při šipkách a výběru z mapy; tento skrytý režim ukončí výběr ze seznamu.
@@ -825,6 +842,7 @@ potvrzení od uživatele → další cyklus.
 - Dopad (rozestup 15 × 0, živé dlaždice, 16 vzorků + 6 fixtures): změna jen UTMB 190 → 197 (+7: 4,03 km Left + Left 4,7 m od sebe, 4,07 km Right + Right 14,5 m, 32,95 km Right 10,3 m od Left, 36,21 km Left 14,8 m od Keep left, 66,50 km Left 12,1 m od Keep left, 67,24 km Right 13,6 m od Keep right, 145,52 km Keep left 11,0 m od Keep left). Ostatní trasy (Brno, Vracov, Vřesky, Bzenec, Praha, test51, komoot…) beze změny.
 - **Otevřené:** UTMB 4,03 km – dvojice Turn left 4,7 m od sebe je ve skutečnosti jedna odbočka: J1 (křížení, uzly 4,8 m od sebe) má jako odjezd trasy cestu b 68° souběžnou s cestou c 65° z J2, na kterou trasa skutečně odbočí; trasa přes J1 jede rovně. 4 m ji nesloučí. Čeká na rozhodnutí uživatele.
 - Testy: `tiles.json` +2 (UTMB 3,9 km: výchozí 0 → 4 pokyny, rozestup 15 → 2 s osudem spacing; bod zájmu 6 m před odbočkou ji nezastaví, 2 m ano, při 15 m i 6 m); upraveny `settings.json`, `debug.json`, `generator.json` (výchozí 0, texty), `roadsnap.json` (UTMB přejetí uzlu s rozestupem 15 m výslovně). Všechny sady **340/340**. Cache v108.
+- Potvrzeno uživatelem (2026-12-17).
 
 ### Cyklus 76 – trasa vede po cestě, na které leží (2026-11-21)
 - Volba uživatele C k otevřenému bodu cyklu 75 (UTMB 4,03 km, dva Turn left 4,7 m od sebe): opravit příčinu. J1 (křížení) – trasa jede 4,8 m rovně po cestě d k J2 a tam odbočí vlevo na cestu souběžnou s cestou b z J1 (68° / 65°). `routeBranches` vybírá větev podle směru trasy v 10 a 20 m (cyklus 47) → b, i když bod b 5 m od uzlu leží 4,5 m od trasy a bod d 0,5 m.
@@ -836,6 +854,7 @@ potvrzení od uživatele → další cyklus.
 - Debug turns: řádek „The route goes out / comes in along way d, not b: 5 m from the junction way b is 4.5 m from the route after it, way d 0.5 m (the direction of the route 10 and 20 m away pointed to b)“.
 - Testy: `tiles.json` +1 (UTMB 3,9 km: J1 odjezd d místo b, žádný pokyn, Turn left jen na J2, Debug turns; bez pravidla selže), krok cyklu 75 upraven (3 pokyny místo 4). Všechny sady **341/341**. README EN/CZ. Cache v109.
 - Ke kontrole uživatelem: Praha přichycená 6903/6909 a 2695/2699 (dva pokyny 4–6 m od sebe při přejezdu na souběžnou cestu) a UTMB 173,71 km.
+- Potvrzeno uživatelem (2026-12-17).
 
 
 ### README – nové snímky (2026-11-21)
@@ -1017,3 +1036,14 @@ potvrzení od uživatele → další cyklus.
 - README EN i CZ: tabulka tří druhů souborů (co to je, otevření, uložení), oddíly *General GPX files*, *GPX modified for Suunto* (podmínky, varování, cesta do hodinek, obrazovka hodinek, formát souboru) a *FIT files*. Popsáno podle skutečnosti: Save má jediný výstup GPX, ten upravený, který je zároveň platné GPX 1.1. Doporučený postup zkrácen ze 7 kroků na 4. Z 57 výskytů slova Suunto zbylo 16 (druh souboru, odkazy na jeho oddíl, `creator`, `suunto-rp:waypointIndices`, adresa popisu formátu).
 - Aplikace (v130): „the watch will ignore it“ místo „ignored by Suunto and Export FIT“, hláška po otevření, soubor bez trasy, víc tras v souboru, nápověda *Opening a file* a *Write waypointIndices*, popis v manifestu. Platí i pro Garmin: waypoint mimo trasu se do FIT nedostane.
 - Testy: `snap.json` nové texty; krok v `editing.json` nově hlídá, že se v celé stránce slovo Suunto objeví jen v `suunto-rp:waypointIndices`. Všechny sady **457/457**.
+- Potvrzeno uživatelem (2026-12-17). Rozhodnutí uživatele: jediný výstup GPX (upravený pro Suunto) stačí, samostatné uložení obecného GPX bez hlavičky Suunto se dělat nebude.
+
+### Testy pravidel cyklu 45 (2026-12-17, bez změny aplikace)
+- `tiles.json` +6 kroků: hranice 5 m a trasa mimo všechny cesty křižovatky; umístění přímo do křižovatky (nový bod, existující do 1 m); předstih od křižovatky a bariéra jen z křižovatek na trase; šipka podle příjezdu 15 m zpět; směry cest v 5 / 10 / 20 m stejně z dlaždic i Overpass; „T“ v přesahu sousední dlaždice. Každý krok ověřen umělým porušením svého pravidla v dočasné kopii. Všechny sady **463/463**.
+
+### Analýza – falešné Keep right at fork (2026-12-17, aplikace beze změny, čeká na rozhodnutí uživatele)
+- Hlášení uživatele: `samples/problems/Route 2026-12-17.gpx`, 38 m od startu (48.971085, 17.272719): Keep right at fork, ačkoli trasa pokračuje rovně; doprava vede jiná cesta.
+- Příčina: `routeBranches` vybírá odjezdovou cestu podle směru trasy v 10 a 20 m. Trasa za křižovatkou jede 7 m rovně a hned dvakrát zahne doprava, takže směr v 10 / 20 m je 135° / 181°; cesta rovně (112°, končí po 7 m v další křižovatce) má odchylku 23° / 69°, průměr 46° proti hranici 45° (`FORK_MATCH_DEG`) → žádná cesta. Pokyn se pak počítal z úhlu čáry trasy v okně 15 m (+43°, sektor H) a vlastní cesta trasy se brala jako „jiná cesta rovně“ → Keep right. Kontrola z cyklu 76 (bod cesty 5 m od uzlu do 1 m od trasy) by správnou cestu našla (0,0 m, ostatní 4,8 a 5,0 m), ale běží jen tehdy, když směr nějakou cestu vybral.
+- Návrh: kontrolu použít i bez vybrané cesty (příjezd i odjezd, jen uzly do 1 m od trasy). Změřeno v dočasné kopii, živé dlaždice, 72 tras ze `samples` a `tests/fixtures`: změna jen na dvou – tady Keep right zmizí; Brno---work 755 a 762 m místo Keep right / Keep left at fork → Turn right / Turn left (křižovatka, trasa zahýbá o 111° a po 7,5 m zpět). 7 sad týkajících se generátoru se zkušební opravou prošlo (146/146).
+- Neřeší: průchody, kde trasa opravdu neleží na žádné zakreslené cestě (nepřichycený záznam GNSS – UTMB 13 pokynů, Praha 1; Brno---work 1, uzel 3,5 m vedle trasy).
+- Zvýšení hranice 45° nenavrženo: jen by posunulo místo, kde se chyba objeví.

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx creator="Suunto Routeplanner" version="1.1"
+  xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd"
+  xmlns="http://www.topografix.com/GPX/1/1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:suunto-rp="http://www.suunto.com/routeplanner/gpx/1.0">
+<metadata>
+  <name>Route 2026-12-17</name>
+  <desc>Route created with Suunto Routeplanner</desc>
+</metadata>
+
+<!-- Route begin and end waypoints -->
+<wpt lat="48.971227" lon="17.272251"><name>Begin</name><desc>Auto-generated</desc><type>Begin</type></wpt>
+<wpt lat="48.972165" lon="17.268417"><name>End</name><desc>Auto-generated</desc><type>End</type></wpt>
+<!-- Turn guidance waypoints -->
+<wpt lat="48.971085" lon="17.272719"><name>Keep right at fork</name><type>Right_at_fork_turn</type></wpt>
+<wpt lat="48.971058" lon="17.272808"><name>Turn right</name><type>Right_turn</type></wpt>
+<wpt lat="48.970984" lon="17.272774"><name>Turn right</name><type>Right_turn</type></wpt>
+<wpt lat="48.97087" lon="17.269992"><name>Turn right</name><type>Right_turn</type></wpt>
+<wpt lat="48.971351" lon="17.269871"><name>Keep left at fork</name><type>Left_at_fork_turn</type></wpt>
+<wpt lat="48.971366" lon="17.269804"><name>Keep right at fork</name><type>Right_at_fork_turn</type></wpt>
+<wpt lat="48.971839" lon="17.26931"><name>Keep left at fork</name><type>Left_at_fork_turn</type></wpt>
+<!-- Route points -->
+<rte>
+  <name>Route 2026-12-17</name>
+  <desc>Route created with Suunto Routeplanner</desc>
+  <rtept lat="48.971227" lon="17.272251"><ele>184.7</ele></rtept>
+  <rtept lat="48.971085" lon="17.272719"><ele>184.1</ele></rtept>
+  <rtept lat="48.971058" lon="17.272808"><ele>184</ele></rtept>
+  <rtept lat="48.970984" lon="17.272774"><ele>184.04</ele></rtept>
+  <rtept lat="48.970905" lon="17.270839"><ele>183.95</ele></rtept>
+  <rtept lat="48.97087" lon="17.269992"><ele>183.91</ele></rtept>
+  <rtept lat="48.971287" lon="17.269879"><ele>184.1</ele></rtept>
+  <rtept lat="48.971351" lon="17.269871"><ele>184.03</ele></rtept>
+  <rtept lat="48.971366" lon="17.269804"><ele>184</ele></rtept>
+  <rtept lat="48.971839" lon="17.26931"><ele>189.13</ele></rtept>
+  <rtept lat="48.971844" lon="17.269283"><ele>189.35</ele></rtept>
+  <rtept lat="48.971927" lon="17.269208"><ele>189.6</ele></rtept>
+  <rtept lat="48.972021" lon="17.268818"><ele>189.25</ele></rtept>
+  <rtept lat="48.972165" lon="17.268417"><ele>188.93</ele></rtept>
+</rte>
+</gpx>
