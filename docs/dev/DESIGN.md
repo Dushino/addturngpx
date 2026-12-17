@@ -6,7 +6,9 @@ přidávat, upravovat a mazat **waypointy (`<wpt>`)** v souboru GPX – typicky
 body s pokyny k odbočení pro navigaci. Trasa (`<trk>`/`<rte>`) se jen zobrazuje
 a ukládá beze změny.
 
-**Hlavní použití: soubory ze Suunto mobilní aplikace.** Uživatel trasu sdílí
+**Druhy souborů (rozhodnutí uživatele 2026-12-17):** obecné GPX, FIT (Garmin) a GPX upravené pro Suunto jsou rovnocenné; dokumentace aplikaci nepopisuje jako primárně pro Suunto.
+
+**Původní hlavní použití: soubory ze Suunto mobilní aplikace.** Uživatel trasu sdílí
 a dostane odkaz typu
 `https://api.sports-tracker.com/apiserver/v2/routes/export/<id>?brand=SUUNTOAPP&format=gpx-route`.
 
@@ -733,3 +735,25 @@ Podnět uživatele: UTMB 172,6 km (45.937535, 6.872635) – *Turn right* na kři
 - **Řešení (`placeScale`):** měřítko zůstává vlevo dole; když atribuce sahá vlevo až k nejširšímu měřítku (levý okraj měřítka + `maxWidth` 120 px + `SCALE_GAP_PX` 4 px), posune se celý levý dolní roh `translateY` nad atribuci (spodní hrana měřítka 4 px nad horní hranou atribuce, odečte se vlastní okraj měřítka 10 px). Počítá se s nejširším měřítkem, ne s aktuálním, aby při zoomu neposkakovalo. Přepočet `ResizeObserver` na atribuci (změna textu, vrstvy) i na mapě (otočení, panel, profil).
 - Atribuci nezkracujeme ani neskrýváme (licence OSM / OpenMapTiles vyžaduje viditelný údaj; u vrstvy Esri je údaj o datech křižovatek jediná zmínka o OSM).
 - Na počítači 1280 px se atribuce vedle měřítka vejde a nic se nemění; na užší mapě (např. 1100 px okno = mapa 800 px) se měřítko zvedne o jeden řádek, protože by ho atribuce při širším měřítku zakryla.
+
+## Propojení s účtem Suunto – analýza (2026-12-17)
+Požadavek uživatele: import tras z účtu Suunto a uložení trasy s odbočkami zpět, aplikace jen v prohlížeči, přihlašovací údaje jen v prohlížeči. **Rozhodnutí uživatele 2026-12-17: nepokračovat**, nic neimplementováno.
+
+### Oficiální Suunto Cloud API
+- **Co umí:** seznam `GET https://cloudapi.suunto.com/v2/route`, export `GET /v2/route/{id}/export` (`Accept: application/gpx+xml`) – apizone.suunto.com/route-description. Import `POST /v2/route/import?activities=1` (tělo GPX) a změna `PUT /v2/route/{id}` (GPX s `suunto:id` a aktuální `suunto:revision`, zastaralá revize 409), mazání není – jen podle dokumentace cizího projektu Mrc527/suunto-mcp (2026-11-10), sami neověřeno. Odbočky se čtou podle stejných pravidel pro `wpt` jako při importu GPX, náš formát by tedy měl vyhovovat (neověřeno).
+- **Přístup:** jen firmy a organizace s nástrojem pro veřejnost, i nekomerční; „We currently don't offer the API access for personal use.“ Žádost přes partnerský program a podpis smlouvy, odpověď do asi 2 týdnů, zdarma. Jeden účet = jedna aplikace → model „každý uživatel má vlastní klíč“ (jako GraphHopper) nejde.
+- **Přihlášení:** OAuth2 authorization code; výměna kódu i obnovení tokenu vyžadují **client secret** (Basic), PKCE ani veřejný klient v dokumentaci nejsou. Token platí 24 h. Ke každému volání API navíc `Ocp-Apim-Subscription-Key`. Obojí by v aplikaci bez serveru bylo veřejné.
+- **CORS (ověřeno 2026-12-17 anonymními dotazy, s obecným originem):** přihlašovací server `cloudapi-oauth.suunto.com` zrcadlí jakýkoli `Origin`; **datové API `cloudapi.suunto.com` má seznam povolených domén** – `https://apizone.suunto.com` hlavičky dostane, cizí github.io ani localhost ne → volání z prohlížeče neprojde, dokud Suunto naši doménu nepřidá.
+- **Limity:** Developer 10 volání/min a 200/týden pro celou aplikaci (všichni uživatelé dohromady; podle suunto-mcp), Production bez zveřejněných čísel.
+
+### Neoficiální API (`api.sports-tracker.com`)
+- CORS povoluje jakýkoli origin, technicky by z prohlížeče šlo. Uživatel by ale zadával heslo k účtu Suunto do cizí aplikace, API není dokumentované a podmínky Suunta zakazují neschválený software pro přístup ke službě (hrozí zablokování účtu) → **nedoporučeno**. Přihlášení nezkoušeno.
+
+### Bez účtu
+- Import: sdílený odkaz na trasu je veřejný a povoluje CORS (otevření z URL zrušeno v cyklu 66; na Androidu by šlo odkaz přijmout přes Sdílet).
+- Uložení: web Suunto Routeplanner **nefunguje** (uživatel 2026-12-17; při ověřování vracel 503). Dřív uměl otevřít GPX a uložit ho do účtu (recenze DC Rainmaker, 2026-01); jestli přitom zachová naše odbočky, neověřeno. Sdílení GPX z prohlížeče do aplikace Suunto (`navigator.share`) nejspíš nejde: `.gpx` není v seznamu sdílitelných typů (MDN).
+
+### Možnosti
+1. Nechat bez propojení, případně zjednodušit předání (odkaz přes Sdílet). Bez schválení i bez serveru.
+2. Požádat Suunto o přístup a zeptat se na povolení domény a přihlášení bez secretu (PKCE). Bez PKCE by byl nutný malý prostředník (např. Cloudflare Worker), který drží secret a klíč; tokeny by zůstaly v prohlížeči, ale procházely by přes něj → porušuje „jen v prohlížeči“.
+3. Neoficiální API – ne.

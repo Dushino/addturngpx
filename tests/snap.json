@@ -34,9 +34,9 @@
    "swapIdx": 5,
    "insertedEle": "205",
    "far": "49.502500,17.501000",
-   "farWarn": "Not on a route point – Suunto will ignore it (56 m from the route)",
+   "farWarn": "Not on a route point – ignored by Suunto and Export FIT (56 m from the route)",
    "modified": true,
-   "toast": "4 waypoints were moved onto the route (up to 7 m), so that Suunto doesn’t ignore them. Undo reverts it. 1 waypoint is farther from the route and Suunto will ignore it (marked red)."
+   "toast": "4 waypoints were moved onto the route (up to 7 m), so that Suunto and Export FIT don’t ignore them. Undo reverts it. 1 waypoint is farther from the route, so Suunto and Export FIT ignore it (marked red)."
   }
  },
  {
@@ -47,9 +47,9 @@
    "outline": "rgb(224, 49, 49)",
    "badge": "\"!\"",
    "listIcon": true,
-   "listText": "⚠ Not on a route point – Suunto will ignore it (56 m from the route)",
+   "listText": "⚠ Not on a route point – ignored by Suunto and Export FIT (56 m from the route)",
    "listColor": "rgb(201, 42, 42)",
-   "panel": "⚠ 1 waypoint is not on the route – Suunto will ignore it. Use Snap to the route in the waypoint editor.",
+   "panel": "⚠ 1 waypoint is not on the route – ignored by Suunto and Export FIT. Use Snap to the route in the waypoint editor.",
    "others": 0
   }
  },
@@ -92,7 +92,7 @@
    "exact": true,
    "modified": false,
    "warn": 4,
-   "panel": "⚠ 4 waypoints are not on the route – Suunto will ignore them. Use Snap to the route in the waypoint editor."
+   "panel": "⚠ 4 waypoints are not on the route – ignored by Suunto and Export FIT. Use Snap to the route in the waypoint editor."
   }
  },
  {
@@ -103,7 +103,7 @@
     "Far",
     "Swap"
    ],
-   "toast": "3 waypoints were moved onto the route (up to 4 m), so that Suunto doesn’t ignore them. Undo reverts it. 2 waypoints are farther from the route and Suunto will ignore them (marked red)."
+   "toast": "3 waypoints were moved onto the route (up to 4 m), so that Suunto and Export FIT don’t ignore them. Undo reverts it. 2 waypoints are farther from the route, so Suunto and Export FIT ignore them (marked red)."
   }
  },
  {

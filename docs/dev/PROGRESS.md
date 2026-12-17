@@ -107,7 +107,9 @@ potvrzení od uživatele → další cyklus.
 | 92 | Zelená tečka na mapě (kurzor profilu) nad ikonami waypointů, pod jejich popisky (v125) | potvrzeno uživatelem (2026-11-27), testy 445/445 |
 | 93 | Výškový profil: plynulá barva podle strmosti (modrá – modrozelená – zelená – žlutá – červená od 20 %) zprůměrovaná přes ±3 px grafu, bez legendy; nové snímky README (v126) | potvrzeno uživatelem (2026-11-28), testy 446/446 |
 | 94 | Měřítko mapy nad atribucí, když se vedle ní nevejde (na telefonu po Generate turns nebo s OpenTopoMap zmizelo), v127 | potvrzeno uživatelem (2026-11-28), testy 448/448 |
-| 95 | Mapa po spuštění tam, kde ji uživatel opustil: výškový profil obnovené trasy se při startu ukáže se zachovaným středem, posun pod 1 px (zaokrouhlení Leafletu) se neukládá (v128) | čeká na test uživatele, testy 456/456 |
+| 95 | Mapa po spuštění tam, kde ji uživatel opustil: výškový profil obnovené trasy se při startu ukáže se zachovaným středem, posun pod 1 px (zaokrouhlení Leafletu) se neukládá (v128) | potvrzeno uživatelem (2026-12-17), testy 456/456 |
+| 96 | README (EN i CZ): obecné GPX, FIT / Garmin a GPX pro Suunto jako tři rovnocenné druhy souborů, obecný Quick start, samostatné oddíly (jen dokumentace, v128) | čeká na potvrzení uživatele |
+| 97 | Texty v aplikaci bez přednosti Suunta: popis v manifestu, název trasy, varování u waypointů mimo trasu i pro Export FIT; nové snímky README (v129) | čeká na test uživatele, testy 457/457 |
 
 ## Deník
 ### Cyklus 0 (2026-10-16)
@@ -988,3 +990,23 @@ potvrzení od uživatele → další cyklus.
 - Oprava: `mapStarting` – do konce obnovení relace / plánu při startu profil drží střed mapy (`pan: true`), potom zase obsah na místě (při plánování mapa pod rukou nepoposkočí); `moveend` neukládá posun pod 1 px (zaokrouhlení Leafletu na celé pixely při liché změně velikosti, jinak ½ px na spuštění). `startup` přepsán na jednu větev obnovení v `try … finally` (sdílený soubor se otevře až po obnovení, jako dřív). v128.
 - Testy: `profile.json` +8 kroků (počítač a telefon: pohled nastavený s otevřenou trasou → dvakrát načíst znovu → střed mapy do 1 px na místě a uložený pohled beze změny; okno o 1 px vyšší neuloží posun; po startu skrytí / zobrazení profilu nechá obsah mapy na místě a uloží nový střed). Bez opravy 6 z 8 kroků selže, bez hlídání 1 px 6 z 8 (uloženo 48.955101 / 48.955108 místo 48.9551). Všechny sady **456/456**.
 - Vedlejší zjištění (bez změny): po přepnutí emulace dotyku v testu (pointer coarse → fine) má Leaflet zastaralou velikost mapy (o 8 px, výška tlačítek v hlavičce profilu), protože změna `pointer` nevyvolá `resize`; ve skutečnosti se typ ukazatele za běhu nemění, proto neopraveno.
+
+- Potvrzeno uživatelem (2026-12-17).
+
+### Analýza – propojení s účtem Suunto (2026-12-17, bez změny aplikace)
+- Požadavek uživatele: zjistit složitost importu tras z účtu Suunto a uložení trasy s odbočkami do účtu; aplikace dál jen v prohlížeči, přihlašovací údaje jen v prohlížeči. Nejdřív analýza, pak rozhodnutí.
+- Závěr: přes oficiální Cloud API jen z prohlížeče nejde; viz DESIGN.md → „Propojení s účtem Suunto“.
+- Rozhodnutí uživatele (2026-12-17): nepokračovat. Suunto Routeplanner přestal fungovat.
+
+### Cyklus 96 – dokumentace bez přednosti Suunta (2026-12-17)
+- Požadavek uživatele: z dokumentace musí být jednoznačně poznat, že aplikace pracuje s obecnými soubory GPX, se soubory FIT a s úpravou GPX pro Suunto (dosud psaná jako primárně pro Suunto).
+- README EN i CZ: nový úvod s tabulkou tří druhů souborů (co aplikace umí, jak uložit), co je vyzkoušené na hodinkách, obecný *Quick start* (uložení podle zařízení), nové *General GPX files* (standardní GPX 1.1, jedna trasa `<rte>`, odbočky = waypointy, časy a tep se neukládají), *Garmin watches and FIT files*, *Suunto watches* (varování, doporučený postup, jak Suunto čte waypointy, na hodinkách). Varování o Suuntu přesunuto z úplného začátku, v úvodu je na něj odkaz.
+- Opraveno zastaralé: Save u „trasy otevřené z URL“ (zrušeno v cyklu 66), místo „naplánuj trasu v opačném směru“ *Reverse route*, plánování v Suunto Routeplanneru z postupu odebráno (nefunguje).
+- Ověřeno: uložené soubory `tests/fixtures/saved-*.gpx` odpovídají oficiálnímu schématu GPX 1.1 (`xmllint`), odkazy na oddíly v obou README. Aplikace beze změny, testy nespouštěny.
+
+### Cyklus 97 – texty v aplikaci bez přednosti Suunta (2026-12-17)
+- Rozhodnutí uživatele: sjednotit s README i aplikaci.
+- Změněno: `manifest.json` (popis: GPX a FIT, Garmin i Suunto a další GPS přístroje), popisek *Route name (shown on the watch)*, waypoint mimo bod trasy „ignored by Suunto and Export FIT“ (seznam, panel, hláška po otevření, nápověda Settings → Opening a file – Export FIT takové waypointy vynechává), neznámý typ „treated as a plain Waypoint“, soubor bez trasy (Suunto waypointy nenaimportuje, Export FIT není dostupný).
+- Ponecháno, protože platí jen pro Suunto: víc tras v souboru, `waypointIndices`. v129.
+- Testy: `snap.json` nové texty, `editing.json` +1 krok (popisek, neznámý typ, v panelu běžného GPX není Suunto, soubor bez trasy, popis v manifestu). Všechny sady **457/457**.
+- Snímky `overview`, `generator`, `editor` znovu (stejný postup jako v cyklu 93, živé dlaždice); `mobile` popisek neukazuje, beze změny.

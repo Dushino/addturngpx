@@ -22,7 +22,9 @@ jsou v `docs/dev/`; tady je jen to, co je potřeba vědět hned.
   Vzor: https://github.com/Dushino/OK-Trainer – jeden `index.html`, vanilla JS,
   bez build kroku, PWA (`manifest.json`, `sw.js` network-first).
 - Hosting: GitHub Pages (https://github.com/Dushino/addturngpx).
-- **Účel:** doplnit do tras pro hodinky Suunto waypointy s ikonami odboček, aby hodinky
+- **Tři rovnocenné druhy souborů (rozhodnutí uživatele 2026-12-17):** obecné GPX, FIT (Garmin) a GPX upravené pro
+  Suunto. V dokumentaci nepopisovat aplikaci jako primárně pro Suunto.
+- **Původní účel:** doplnit do tras pro hodinky Suunto waypointy s ikonami odboček, aby hodinky
   ukazovaly vzdálenost k další odbočce. Waypoint Suunto načte jen tehdy, když má
   souřadnice textově shodné s některým `rtept`/`trkpt` (nebo bod trasy sám má name/type).
 - **Výstup ve formátu Suunto Routeplanner** (cyklus 44, rozhodnutí uživatele 2026-11-11,
@@ -121,7 +123,10 @@ jsou v `docs/dev/`; tady je jen to, co je potřeba vědět hned.
 - **Cyklus 92 (2026-11-27):** zelená tečka kurzoru profilu na mapě **nad ikonami waypointů** (`profilePane` 640, pod popisky 650; dřív 595 pod waypointy – na UTMB nebyla vidět), klik propadne na waypoint (v125). Testy 445/445. Potvrzeno uživatelem (2026-11-27).
 - **Cyklus 93 (2026-11-28):** výškový profil – **plynulá barva podle strmosti** (0 % modrá, 3 % modrozelená, 6 % zelená, 10 % žlutá, od 20 % červená; `gradeColor`), průměr absolutního sklonu z ±50 m přes ±3 px grafu (`profileSteepness`, na UTMB místo proužků souvislá stoupání), jedna plocha s vodorovným přechodem `#pf-grade`, **legenda zrušena** (přesný sklon ukazuje kurzor), v126. Testy 446/446. Potvrzeno uživatelem (2026-11-28).
 - **Cyklus 94 (2026-11-28):** měřítko mapy se posune nad atribuci, když se vedle ní nevejde (na telefonu po Generate turns – data křižovatek – nebo s OpenTopoMap ho atribuce zakryla); počítá s nejširším měřítkem 120 px, `placeScale` + `ResizeObserver`, v127. Testy 448/448. Potvrzeno uživatelem (2026-11-28).
-- **Cyklus 95 (2026-12-06):** mapa po spuštění **tam, kde ji uživatel opustil** (Android: výřez se s každým spuštěním posunul na sever) – profil obnovené trasy se při startu ukáže se zachovaným středem (`mapStarting`, pak dál `pan: false`), `moveend` neukládá posun pod 1 px (zaokrouhlení Leafletu), v128. Testy 456/456. Čeká na test uživatele.
+- **Cyklus 95 (2026-12-06):** mapa po spuštění **tam, kde ji uživatel opustil** (Android: výřez se s každým spuštěním posunul na sever) – profil obnovené trasy se při startu ukáže se zachovaným středem (`mapStarting`, pak dál `pan: false`), `moveend` neukládá posun pod 1 px (zaokrouhlení Leafletu), v128. Testy 456/456. Potvrzeno uživatelem (2026-12-17).
+- **Účet Suunto (analýza 2026-12-17, uzavřeno):** propojení s účtem se dělat nebude (rozhodnutí uživatele) – oficiální Cloud API jen z prohlížeče nejde, viz DESIGN.md → „Propojení s účtem Suunto“. Suunto Routeplanner nefunguje (2026-12-17).
+- **Cyklus 96 (2026-12-17):** README (EN i CZ) – aplikace už není popsaná jako primárně pro Suunto: tabulka tří rovnocenných druhů souborů (obecné GPX, FIT / Garmin, GPX pro Suunto), obecný *Quick start*, samostatné oddíly *General GPX files*, *Garmin watches and FIT files*, *Suunto watches* (sem přesunuto varování a doporučený postup). Jen dokumentace, aplikace beze změny (v128). Čeká na potvrzení uživatele.
+- **Cyklus 97 (2026-12-17):** totéž v aplikaci – popis v `manifest.json` (GPX a FIT, Garmin i Suunto), pole *Route name (shown on the watch)*, varování u waypointů mimo trasu „ignored by Suunto and Export FIT“, neznámý typ „treated as a plain Waypoint“, soubor bez trasy; texty platné jen pro Suunto zůstaly. Snímky `overview`, `generator`, `editor` znovu (v129). Testy 457/457. Čeká na test uživatele.
 - **Plánovač tras (rozhodnutí uživatele 2026-10-30):** GraphHopper s vlastním API klíčem každého
   uživatele (ne BRouter/Valhalla, ne sdílený klíč), nezávisle na testech na hodinkách. Výstup dál
   formát test51. Viz `docs/dev/DESIGN.md` → „Rozhodnutí: GraphHopper s vlastním klíčem“. Cykly 25–26 potvrzeny,

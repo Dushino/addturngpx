@@ -2,7 +2,7 @@
   "id": "/addturngpx/",
   "name": "AddTurn GPX",
   "short_name": "AddTurn GPX",
-  "description": "Add, edit and generate turn-by-turn waypoints in GPX routes for Suunto watches.",
+  "description": "Add, edit and generate turn instructions in GPX and FIT routes for Garmin and Suunto watches and other GPS devices.",
   "lang": "en",
   "start_url": "/addturngpx/index.html",
   "scope": "/addturngpx/",
