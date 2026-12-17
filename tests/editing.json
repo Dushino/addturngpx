@@ -356,14 +356,16 @@
   }
  },
  {
-  "name": "Texts treat GPX, FIT (Garmin) and Suunto alike (cycle 97): the route name is the one shown on the watch, an unknown type is a plain Waypoint, the panel of an ordinary GPX file doesn't mention Suunto; a file without a route tells about Suunto and Export FIT; the app description names GPX, FIT, Garmin and Suunto",
-  "eval": "const open = (x) => openFile(Promise.resolve(new Blob(['<gpx version=\"1.1\" creator=\"x\" xmlns=\"http://www.topografix.com/GPX/1/1\">' + x + '</gpx>'])), { fileName: 'neutral.gpx' }); const info = () => document.querySelector('#panel').textContent; await open('<wpt lat=\"49.5\" lon=\"17.5\"><name>A</name><type>Moon_base</type></wpt><rte><name>R</name><rtept lat=\"49.5\" lon=\"17.49\"/><rtept lat=\"49.5\" lon=\"17.5\"/><rtept lat=\"49.5\" lon=\"17.51\"/></rte>'); const label = document.querySelector('label.route-name').textContent, type = wptItems.find(w => w.type === 'Moon_base').typeWarn, suunto = /suunto/i.test(info()); await open('<wpt lat=\"49.5\" lon=\"17.5\"><name>A</name></wpt>'); const noRoute = [...document.querySelectorAll('#panel .meta.warn')].map(e => e.textContent); const m = await (await fetch(location.origin + '/manifest.json')).json(); return { label, type, suunto, noRoute, manifest: ['GPX', 'FIT', 'Garmin', 'Suunto'].every(x => m.description.includes(x)) };",
+  "name": "Texts don't name a watch brand where they needn't (cycles 97, 98): the route name is the one shown on the watch, an unknown type is a plain Waypoint, a file without a route; Suunto appears nowhere in the page (with a waypoint off the route and Settings) but in suunto-rp:waypointIndices, and not in the app description, which names GPX and FIT",
+  "eval": "const open = (x) => openFile(Promise.resolve(new Blob(['<gpx version=\"1.1\" creator=\"x\" xmlns=\"http://www.topografix.com/GPX/1/1\">' + x + '</gpx>'])), { fileName: 'neutral.gpx' }); await open('<wpt lat=\"49.5\" lon=\"17.5\"><name>A</name><type>Moon_base</type></wpt><wpt lat=\"49.6\" lon=\"17.5\"><name>Far</name></wpt><rte><name>R</name><rtept lat=\"49.5\" lon=\"17.49\"/><rtept lat=\"49.5\" lon=\"17.5\"/><rtept lat=\"49.5\" lon=\"17.51\"/></rte>'); const label = document.querySelector('label.route-name').textContent, type = wptItems.find(w => w.type === 'Moon_base').typeWarn, suunto = document.body.innerHTML.replace(/<script[\\s\\S]*?<\\/script>|<!--[\\s\\S]*?-->/g, '').match(/[\\w:-]*suunto[\\w:-]*/gi); await open('<wpt lat=\"49.5\" lon=\"17.5\"><name>A</name></wpt>'); const noRoute = [...document.querySelectorAll('#panel .meta.warn')].map(e => e.textContent); const m = await (await fetch(location.origin + '/manifest.json')).json(); return { label, type, suunto, noRoute, manifest: /GPX and FIT/.test(m.description) && !/suunto/i.test(m.description) };",
   "expect": {
    "label": "Route name (shown on the watch)",
    "type": "Unknown type “Moon_base” – treated as a plain Waypoint",
-   "suunto": false,
+   "suunto": [
+    "suunto-rp:waypointIndices"
+   ],
    "noRoute": [
-    "⚠ Without a route, Suunto won’t import the waypoints and Export FIT isn’t available."
+    "⚠ Without a route, the waypoints can’t be used for navigation."
    ],
    "manifest": true
   }

@@ -8,13 +8,13 @@ AddTurn GPX je editor tras pro navigaci. Přidává do trasy pokyny k odbočení
 
 Pracuje se třemi druhy souborů:
 
-| Soubory | Co s nimi aplikace umí | Jak uložit |
-| --- | --- | --- |
-| **GPX odkudkoli** | Otevře trasy i záznamy (tracky) z plánovačů, GPS přístrojů nebo webů závodů. Můžeš upravit čáru trasy i waypointy, přichytit záznam k cestám, vygenerovat odbočky a trasu obrátit. | **File → Save**: standardní soubor GPX 1.1, viz [Obecné soubory GPX](#obecné-soubory-gpx) |
-| **FIT** (Garmin) | Otevře trasy (courses) i zaznamenané aktivity. Každou otevřenou trasu vyexportuje i s odbočkami pro hodinky Garmin. | **File → Export FIT**, viz [Hodinky Garmin a soubory FIT](#hodinky-garmin-a-soubory-fit) |
-| **GPX pro Suunto** | Každou otevřenou trasu upraví podle přísných pravidel Suunta, aby aplikace Suunto načetla její odbočky i body zájmu. | **File → Save**: stejný soubor GPX, nic se nenastavuje, viz [Hodinky Suunto](#hodinky-suunto) |
+| Soubor | Co to je | Otevření | Uložení |
+| --- | --- | --- | --- |
+| **Obecné GPX** | Trasa nebo záznam (track) odkudkoli: z plánovače tras, GPS přístroje nebo webu závodu. Viz [Obecné soubory GPX](#obecné-soubory-gpx). | **File → Open** | Jako GPX z dalšího řádku, které přečtou i jiné aplikace a přístroje |
+| **GPX upravené pro Suunto** | Standardní soubor GPX uspořádaný tak, aby hodinky hlásily odbočky, které v něm jsou. Viz [GPX upravené pro Suunto](#gpx-upravené-pro-suunto). | **File → Open** | **File → Save** |
+| **FIT** | Trasa pro hodinky Garmin nebo aktivita zaznamenaná hodinkami. Viz [Soubory FIT](#soubory-fit). | **File → Open** | **File → Export FIT** (trasa s odbočkami) |
 
-Otevřít můžeš jeden druh a uložit jiný, třeba z GPX závodu udělat trasu pro Garmin nebo z aktivity ve FIT soubor GPX.
+Otevřít můžeš jeden druh a uložit jiný, třeba z GPX závodu udělat trasu pro hodinky Garmin nebo z aktivity ve FIT soubor GPX.
 
 ![AddTurn GPX s trasou a vygenerovanými pokyny](docs/img/overview.jpg)
 
@@ -22,8 +22,8 @@ Otevřít můžeš jeden druh a uložit jiný, třeba z GPX závodu udělat tras
 
 **Co je vyzkoušené na hodinkách:**
 
-- **Garmin**: trasa nahraná do hodinek přes USB ukazuje odbočky se správnou ikonou a vzdáleností. Navigace po celé trase zatím vyzkoušená není.
-- **Suunto**: vyzkoušeno jen na Race 2. S firmwarem 2.56.28 není vzdálenost k další odbočce spolehlivá, přečti si proto nejdřív [varování](#hodinky-suunto).
+- **FIT**: trasa nahraná do hodinek Garmin přes USB ukazuje odbočky se správnou ikonou a vzdáleností. Navigace po celé trase zatím vyzkoušená není.
+- **GPX upravené pro Suunto**: přečti si nejdřív [varování k firmwaru hodinek](#gpx-upravené-pro-suunto).
 
 ## Rychlý postup
 
@@ -31,8 +31,8 @@ Otevřít můžeš jeden druh a uložit jiný, třeba z GPX závodu udělat tras
 2. **Je-li trasa zaznamenaná** hodinkami nebo GPS přístrojem, zvol nejdřív **Route → Snap to roads**, aby vedla přesně po cestách mapy.
 3. **Přidej odbočky:** zvol **Route → Generate turns**; přidají se hned (jedno Undo je vrátí). Nebo přidej odbočky a body zájmu sám kliknutím na trasu.
 4. **Ulož trasu pro své zařízení:**
-   - **Hodinky Garmin**: **File → Export FIT** a soubor zkopíruj do hodinek přes USB (viz [Hodinky Garmin a soubory FIT](#hodinky-garmin-a-soubory-fit)).
-   - **Hodinky Suunto**: **Save** a soubor naimportuj do aplikace Suunto (viz [Hodinky Suunto](#hodinky-suunto)).
+   - **Hodinky Garmin**: **File → Export FIT** a soubor zkopíruj do hodinek přes USB (viz [Soubory FIT](#soubory-fit)).
+   - **Hodinky Suunto**: **Save** a soubor naimportuj do aplikace hodinek v telefonu (viz [GPX upravené pro Suunto](#gpx-upravené-pro-suunto)).
    - **Jiné zařízení nebo aplikace**: **Save** a soubor GPX otevři tam (viz [Obecné soubory GPX](#obecné-soubory-gpx)).
 
 > **⚠ Nenaviguj trasu pozpátku.** Pokyny platí pro směr trasy. Když v hodinkách zvolíš průchod trasou v opačném směru, přestanou sedět: z „odboč vpravo“ se při příjezdu z druhé strany stane odbočka vlevo. Chceš-li jít obráceně, použij **Route → Reverse route** (viz [Obrácení trasy](#obrácení-trasy)) a ulož obrácenou trasu.
@@ -71,7 +71,7 @@ Pak naplánuj trasu:
 Dobré vědět:
 
 - Bezplatný plán GraphHopperu je jen pro **nekomerční použití**, dává 500 kreditů denně a má limit za minutu. Přidání bodu stojí obvykle 1 kredit, posun nejvýš 2 a Undo nic. Když narazíš na minutový limit, aplikace počká a pokračuje sama.
-- **Na hodinkách Suunto** trasa naplánovaná tady zatím není vyzkoušená (viz [Doporučený postup](#doporučený-postup-ověřeno-na-hodinkách)).
+- Na hotovou trasu pak přidej odbočky a ulož ji (viz [Rychlý postup](#rychlý-postup)).
 
 ## Obrazovka
 
@@ -99,7 +99,7 @@ Rozložení se přizpůsobí obrazovce (počítač, tablet, telefon) a ovládán
 | Červené kolečko se symbolem | Bezpečnost: nebezpečí, lavina, nouze, občerstvovací stanice |
 | Fialové kolečko se špendlíkem | Obecný waypoint (bez typu nebo s typem, který aplikace nezná) |
 | Zelené **▶** / červená **vlaječka** | *Begin* a *End* – začátek a konec trasy. Zobrazují se, ale needitují. |
-| Šedá s červeným okrajem a červeným **!** | **Waypoint neleží na bodu trasy, proto ho Suunto ignoruje a Export FIT vynechá** – i když na mapě vypadá, že na čáře trasy leží. Seznam červeně ukáže jeho vzdálenost od trasy, panel řekne, kolik takových waypointů je, a editor nabídne tlačítko *Snap to the route*, které ho přesune na nejbližší místo na čáře trasy (a vloží tam bod trasy, je-li potřeba). Waypointy blízko trasy se na ni přesunou už při otevření souboru (viz [Co se stane při otevření souboru](#co-se-stane-při-otevření-souboru)). |
+| Šedá s červeným okrajem a červeným **!** | **Waypoint neleží na bodu trasy, proto ho hodinky budou ignorovat a Export FIT ho vynechá** – i když na mapě vypadá, že na čáře trasy leží. Seznam červeně ukáže jeho vzdálenost od trasy, panel řekne, kolik takových waypointů je, a editor nabídne tlačítko *Snap to the route*, které ho přesune na nejbližší místo na čáře trasy (a vloží tam bod trasy, je-li potřeba). Waypointy blízko trasy se na ni přesunou už při otevření souboru (viz [Co se stane při otevření souboru](#co-se-stane-při-otevření-souboru)). |
 | Červená čára trasy | Část trasy, kterou **Snap to roads** nedokázalo přichytit k cestě v mapě (viz *Přichycení zaznamenané trasy k cestám*). |
 | Modrý obrys, mírně zvětšený | Vybraný waypoint (ponechá si barvu svého typu) |
 | Malé, mírně potlačené tyrkysové kolečko | Waypoint *Crossroads* vytvořený tlačítkem **Generate turns** (viz *Automatické pokyny*). Leží pod ostatními značkami. |
@@ -108,10 +108,10 @@ Rozložení se přizpůsobí obrazovce (počítač, tablet, telefon) a ovládán
 
 **Víc waypointů na jednom místě.** Ukáže je tmavé kolečko s jejich počtem a kolem něj malé ikony waypointů, rozmístěné stejně jako panely popsané dál. Po kliknutí na tmavé kolečko vedou z místa čáry k malým panelům s ikonou každého waypointu: dva tvoří V (1 vlevo, 2 vpravo), tři a víc kruh s 1 nahoře, dál po směru hodinových ručiček v pořadí po trase. Když se nevejdou, kruh se zvětší. Vede-li trasa místem víckrát, je na panelu i číslo průchodu. Kliknutím na panel se waypoint otevře v editoru, tažením se přesune. Výběr některého z nich v seznamu místo rozbalí samo. Klik jinam do mapy, Esc, zavření editoru nebo výběr jiného waypointu ho zase sbalí. Do místa patří i **Begin a End**, třeba u okruhu (nebo po *Back to start*), kde leží ve stejném bodě: jejich malé ikony (zelený ▶, červená vlaječka) ukazují, že tu trasa začíná a končí. Begin a End jdou v panelech vybrat, ale ne přesunout.
 
-Aplikace používá 78 typů waypointů ze Suunta a každý má vlastní ikonu. Export FIT je převede na nejbližší typy Garminu. V editoru jsou body zájmu seřazené do stejných skupin. Další upozornění v seznamu:
+Typů waypointů je 78 a každý má vlastní ikonu. Export FIT je převede na nejbližší typy Garminu. V editoru jsou body zájmu seřazené do stejných skupin. Další upozornění v seznamu:
 
-- **Neznámý typ**: aplikace i Suunto waypoint berou jako obecný *Waypoint*.
-- **Více tras v jednom souboru**: Suunto každou naimportuje jako samostatnou trasu.
+- **Neznámý typ**: waypoint se bere jako obecný *Waypoint*.
+- **Více tras v jednom souboru**: jiná aplikace může každou naimportovat jako samostatnou trasu.
 
 ## Úpravy trasy
 
@@ -148,7 +148,7 @@ Aplikace používá 78 typů waypointů ze Suunta a každý má vlastní ikonu. 
   - **Name (název)** je nepovinný. Hodinky mohou dlouhé názvy zkrátit. Každá nová odbočka dostane jako název text pokynu, například *Bear right*, ať ji přidáš ručně, nebo generátorem. Při změně typu se tento text změní s ním. Název, který napíšeš sám, zůstane.
   - **Delete waypoint** smaže waypoint, s potvrzením.
 - **Tažení**: značku můžeš na počítači přetáhnout myší. Po puštění se přichytí na trasu.
-- **Místo, kudy trasa vede víckrát** (trasa tam a zpět, odbočka tam a zpět): když tam waypoint přidáš nebo přetáhneš, aplikace se zeptá, **ke kterému průchodu** patří – každé tlačítko ukazuje pořadí, vzdálenost od startu a šipku směru jízdy a mapa zvýrazní posledních 80 m trasy před místem na daném průchodu. Editor waypointu na takovém místě má řádek **Pass**, kterým ho přesuneš na jiný průchod. Suunto přiřazuje waypoint k trase podle souřadnic, takže průchod se pozná podle pořadí waypointů v souboru; kde pořadí nestačí (mezi průchody žádný waypoint), dostane waypoint vlastní bod trasy 1 m před místem na zvoleném průchodu. Tvar trasy se nezmění.
+- **Místo, kudy trasa vede víckrát** (trasa tam a zpět, odbočka tam a zpět): když tam waypoint přidáš nebo přetáhneš, aplikace se zeptá, **ke kterému průchodu** patří – každé tlačítko ukazuje pořadí, vzdálenost od startu a šipku směru jízdy a mapa zvýrazní posledních 80 m trasy před místem na daném průchodu. Editor waypointu na takovém místě má řádek **Pass**, kterým ho přesuneš na jiný průchod. V souboru GPX patří waypoint k trase jen podle souřadnic, takže průchod se pozná podle pořadí waypointů v souboru; kde pořadí nestačí (mezi průchody žádný waypoint), dostane waypoint vlastní bod trasy 1 m před místem na zvoleném průchodu. Tvar trasy se nezmění.
 - **Undo / Redo**: každou úpravu jde vrátit, i automatické generování jedním krokem.
 - **Modified** u názvu souboru znamená, že změny ještě nejsou uložené do souboru. Aplikace se zeptá, než soubor zavřeš nebo otevřeš jiný.
 
@@ -185,7 +185,7 @@ U zaznamenané trasy: otevřít → Snap to roads → Generate turns → uložit
 - **Křižovatka hned u otočky** (trasa se otočí pár metrů za křižovatkou): cesta tam a cesta zpět se posoudí každá zvlášť a pokyny na křižovatce se přidají spolu s *U-turn*, i blíž než minimální rozestup – třeba *U-turn* a o 5 m dál *Keep left at fork*, když cesta zpět není ta, po které trasa přijela. Když se trasa otočí přímo v křižovatce, záleží na cestě, po které odjíždí: po jiné cestě, než přijela, je to ostrá odbočka – jediný pokyn *Sharp left / right* přímo v křižovatce, bez *U-turn*, i když jsou ty dvě cesty těsně u sebe. Po téže cestě je to *U-turn* a cesta zpět se posoudí, jako bys přijel z druhé strany cesty, po které jsi do křižovatky dojel – ta se počítá jako jiná cesta, protože se po ní dá omylem vrátit – a takový pokyn se umístí 4 m za *U-turn*.
 - **Turns in advance** (předstih, výchozí 0 m, nejvýš 100 m), také v **Settings**: každá vygenerovaná odbočka se umístí o tolik metrů před křižovatku na nový bod trasy, takže ji hodinky ohlásí dřív. Tvar trasy se nezmění. Předstih se zkrátí tak, aby odbočka nikdy neležela před předchozí křižovatkou (nebo waypointem) – jinak by se dalo odbočit o křižovatku dřív. Na trase tam a zpět pak odbočka tam a odbočka zpět na stejné křižovatce dostanou různé body. Po změně hodnoty stiskni znovu **Generate turns**.
 - **Narrow fork angle** (úhel úzkého rozcestí, v **Settings**, výchozí 25°, 0–45°): když trasa jede skoro rovně (sektor A), udělá z křižovatky úzké rozcestí – *Keep left / right at fork* – i jiná cesta, která vede vpřed nejvýš o tento úhel od trasy, i když leží těsně za hranicí sektoru A (např. trasa 13° doprava a pěšina 34° doprava). Menší úhel dá méně takových pokynů, větší víc; 0 = počítají se jen cesty v sektoru A. Po změně hodnoty stiskni znovu **Generate turns**.
-- **Add a Crossroads waypoint at every turn** a **Crossroads in advance** (v **Settings**, výchozí vypnuto a 0 m) – pokus pro hodinky Suunto: po vygenerování odboček dostane každá odbočka ještě waypoint typu *Crossroads* se stejným názvem, přesně o tolik metrů zpět po trase od waypointu odbočky (s *Turns in advance* od posunuté odbočky). Myšlenka je, že hodinky pak v poli se vzdáleností k dalšímu bodu zájmu / waypointu ukážou vzdálenost k další odbočce a navigace krok za krokem přitom zůstane. Na hodinkách zatím nevyzkoušeno. Oba waypointy jsou v souboru v pořadí podle trasy: nejdřív Crossroads; při 0 m jsou na stejném místě a první je odbočka. Křižovatky jsou v aplikaci vidět menší než ostatní waypointy, v seznamu s poznámkou *generated*, a další **Generate turns** je nahradí stejně jako odbočky. Když některou ručně změníš (název, typ nebo místo), stane se tvým waypointem: zobrazí se normálně a **Generate turns** ji nechá být. Ručně přidané odbočky ji nedostanou. Křižovatka se nepřidá tam, kde by ležela nejvýš 20 m po trase za předchozím waypointem (odbočka, bod zájmu, tvoje Crossroads nebo start), nebo dokonce před ním: na posledních 20 m ukazují hodinky vzdálenost k odbočce samy a bod navíc by se tam jen pletl s předchozím. Křižovatka, ani tvoje, nikdy nezabrání vygenerování odbočky.
+- **Add a Crossroads waypoint at every turn** a **Crossroads in advance** (v **Settings**, výchozí vypnuto a 0 m) – pokus: po vygenerování odboček dostane každá odbočka ještě waypoint typu *Crossroads* se stejným názvem, přesně o tolik metrů zpět po trase od waypointu odbočky (s *Turns in advance* od posunuté odbočky). Myšlenka je, že hodinky pak v poli se vzdáleností k dalšímu bodu zájmu / waypointu ukážou vzdálenost k další odbočce a navigace krok za krokem přitom zůstane. Na hodinkách zatím nevyzkoušeno. Oba waypointy jsou v souboru v pořadí podle trasy: nejdřív Crossroads; při 0 m jsou na stejném místě a první je odbočka. Křižovatky jsou v aplikaci vidět menší než ostatní waypointy, v seznamu s poznámkou *generated*, a další **Generate turns** je nahradí stejně jako odbočky. Když některou ručně změníš (název, typ nebo místo), stane se tvým waypointem: zobrazí se normálně a **Generate turns** ji nechá být. Ručně přidané odbočky ji nedostanou. Křižovatka se nepřidá tam, kde by ležela nejvýš 20 m po trase za předchozím waypointem (odbočka, bod zájmu, tvoje Crossroads nebo start), nebo dokonce před ním: na posledních 20 m ukazují hodinky vzdálenost k odbočce samy a bod navíc by se tam jen pletl s předchozím. Křižovatka, ani tvoje, nikdy nezabrání vygenerování odbočky.
 - **Kontrola pokynu**: nakonec se každá křižovatka posoudí tak, jak ji vidí člověk na místě – směry cest 5 m od křižovatky proti směru, kterým přijíždíš (cesta, která se stáčí už před křižovatkou, se tak bere jako zatáčka). Je-li trasa nejméně zalomená cesta, odbočuje nejvýš o 67,5°, je aspoň o 20° před další cestou a všechny ostatní cesty vedou aspoň 60° stranou, je to prostě cesta dál a **pokyn nedostane** (*Turn right* by tam ukazoval na jinou cestu). Když pokyn nevyšel, ale jiná cesta zřetelně vede rovně (aspoň o 30° před další) a trasa z ní odbočuje, pokyn se podle toho úhlu **doplní** (třeba na výjezdu z kruhového objezdu). Úzká rozcestí a křižovatky T pokyny mají dál.
 - Kruhové objezdy z tvaru sítě poznat nejde, ty případně přidej ručně.
 - Generování napoprvé potřebuje internet. Načtení mapových dlaždic obvykle trvá sekundu nebo dvě. Když některý zdroj selže, aplikace automaticky zkusí další a ukazuje průběh; server Overpass bývá často vytížený, takže dostane až 3 pokusy. Když selže všechno, hláška řekne proč; stiskni **Generate turns** později znovu.
@@ -199,7 +199,10 @@ Kde odbočka chybí, přidej na to místo waypoint (nebo vyber některý poblí�
 
 ## Uložení
 
-**Save** vždy uloží soubor GPX, i u trasy otevřené ze souboru FIT. Stejný soubor je pro hodinky Suunto i pro ostatní aplikace a přístroje. Pro hodinky Garmin použij **File → Export FIT** (viz [Hodinky Garmin a soubory FIT](#hodinky-garmin-a-soubory-fit)).
+- **File → Save** vždy uloží soubor GPX, i u trasy otevřené ze souboru FIT. Je to [GPX upravené pro Suunto](#gpx-upravené-pro-suunto), které jiné aplikace a přístroje přečtou jako standardní GPX.
+- **File → Export FIT** uloží soubor FIT pro hodinky Garmin (viz [Soubory FIT](#soubory-fit)).
+
+Jak funguje Save:
 
 - **Save** (Ctrl+S):
   - V Chrome a Edge na počítači přepíše otevřený soubor GPX.
@@ -207,13 +210,13 @@ Kde odbočka chybí, přidej na to místo waypoint (nebo vyber některý poblí�
   - V ostatních prohlížečích a na telefonu se soubor stáhne.
 - **Save as…** (Ctrl+Shift+S) se vždy zeptá na nový soubor.
 - Když vzniká nový soubor (Save as… nebo stažení), jeho název se navrhne podle názvu trasy, například *Ranní okruh.gpx*.
-- **Na telefonu**: Soubor ulož a pak ho otevři ze *Stažených* v aplikaci, se kterou naviguješ, třeba v aplikaci Suunto.
+- **Na telefonu**: Soubor ulož a pak ho otevři ze *Stažených* v aplikaci, se kterou naviguješ.
 
 ## Obecné soubory GPX
 
 Otevřít můžeš soubor GPX odkudkoli: z plánovače tras, z GPS přístroje, z hodinek nebo z webu závodu. Úpravy, Snap to roads, Generate turns, Reverse route i Export FIT fungují u všech stejně.
 
-Uložený soubor je **standardní GPX 1.1**, takže ho přečtou i jiné aplikace a přístroje. To, co je v něm kvůli Suuntu (viz [Formát souboru](#formát-souboru)), standard dovoluje. Co je dobré vědět, když soubor použiješ jinde:
+Do původní podoby aplikace soubor neukládá: Save zapíše [upravené GPX](#gpx-upravené-pro-suunto). I to je **standardní GPX 1.1**, takže ho přečtou i jiné aplikace a přístroje. Co je dobré vědět, když ho použiješ tam:
 
 - **Jedna trasa.** V souboru je jediná trasa (`<rte>`), i když jsi otevřel záznam (`<trk>`) nebo soubor s více trasami. Aplikace, která čte jen záznamy, ji neukáže.
 - **Odbočky jsou waypointy** s názvem (*Turn left*) a typem (`Left_turn`). Jestli je jiná aplikace ohlásí jako odbočky, nebo jen ukáže jako waypointy, záleží na ní.
@@ -222,7 +225,7 @@ Uložený soubor je **standardní GPX 1.1**, takže ho přečtou i jiné aplikac
 ### Co se stane při otevření souboru
 
 - **Soubor uložený v AddTurn GPX se otevře beze změny.** Soubory ze starších verzí mají navíc u každé odbočky pomocný bod *Waypoint N*. Ten se při otevření odstraní, takže se soubor označí jako *Modified*; po uložení už v něm nebude.
-- **Každý jiný soubor se při otevření převede**, třeba trasa sdílená z aplikace Suunto, GPX export ze Suunto Routeplanneru nebo jiného plánovače, nebo track. Aplikace ho převede bez upozornění a jen označí soubor jako *Modified*. Výsledek si ulož. Aplikace z něj převezme:
+- **Každý jiný soubor se při otevření převede**, třeba trasa sdílená z jiné aplikace, GPX export z jiného plánovače tras nebo track. Aplikace ho převede bez upozornění a jen označí soubor jako *Modified*. Výsledek si ulož. Aplikace z něj převezme:
   - všechny body původních tras a tracků s polohou a výškou jako jednu trasu;
   - waypointy v pořadí trasy od *Begin* po *End* s názvem, popisem a typem. *Begin* a *End* se doplní, když je soubor nemá. Body trasy, které měly název nebo typ, se stanou samostatnými waypointy;
   - název trasy.
@@ -231,19 +234,54 @@ Uložený soubor je **standardní GPX 1.1**, takže ho přečtou i jiné aplikac
 - Soubor v jiném kódování než UTF-8 (například `windows-1250`) se načte správně a uloží jako UTF-8.
 - **Waypointy blízko trasy se na ni přesunou**, v každém otevřeném souboru (i v uloženém z AddTurn GPX). Waypoint do 20 m od čáry trasy (**Settings → Opening a file**, 0 = vypnuto) se přesune na nejbližší místo na čáře: na bod trasy, je-li do 1 m, jinak na nový bod trasy, který se tam vloží (tvar trasy se nezmění, výška se dopočítá mezi sousedy). Kde trasa vede místem víckrát (tam a zpět), dostane se waypoint na průchod mezi svými sousedy v souboru. Waypoint, jehož souřadnice odpovídají bodu trasy, ale jsou jinak zapsané (`49.12345` / `49.123450`), dostane zápis bodu trasy. Aplikace oznámí, kolik waypointů přesunula a o kolik, a jedno **Undo** to vrátí. Vzdálenější waypointy zůstanou na místě a jsou označené červeně.
 
+## GPX upravené pro Suunto
+
+Hodinky Suunto ohlásí odbočku, jen když její waypoint v souboru GPX splňuje přísné podmínky. Většina souborů GPX, včetně souborů z jiných plánovačů tras, je nesplňuje. **File → Save** proto každý soubor uspořádá tak, aby vyhověl:
+
+- **Každá odbočka i bod zájmu leží přesně na bodu trasy**, se stejnými souřadnicemi. Waypoint jen pár metrů od trasy nebo na čáře mezi dvěma vzdálenými body trasy vypadá na mapě v pořádku, ale hodinky ho ignorují. Aplikace waypointy vždy umisťuje na body trasy, waypointy blízko trasy na ni při otevření souboru přesune a ostatní označí červeně.
+- **Každá odbočka má typ, který hodinky znají**, a název. Waypoint bez typu se stane obecným *Waypoint*.
+
+Podmínky vycházejí z [popisu formátu tras](https://apizone.suunto.com/route-description). Nic se nenastavuje.
+
+**Varování!!!**
+
+1. Testuji pouze na Race 2
+2. Na firmware 2.56.28 se mi doposud nepodařilo najít postup, který spolehlivě vede k tomu, aby hodinky ukazovaly vzdálenost k další odbočce. V tomto firmware je více chyb a cesta k úspěchu spočívá v přesně daném postupu plánování trasy. V podstatě se mi podařilo jen jednou dosáhnout toho, že pole "Vzdálenost k dalšímu POI/Waypointu" ukazovala správně vzdálenost. Bohužel jsem si nepoznamenal nastavení a od té doby nejsem schopen tento pokus zopakovat. Vím pouze, že to jde, ale netuším, jak. Počet kombinací je velmi velký...
+
+### Jak ho dostat do hodinek
+
+Uložený soubor naimportuj jako trasu do aplikace hodinek v telefonu a synchronizuj do hodinek.
+
+Na hodinkách je vyzkoušený tenhle celý postup, s dřívější verzí formátu souboru: hodinky ukazovaly každý pokyn s jeho ikonou a vzdálenost k dalšímu. Dnešní formát a trasy z jiných plánovačů tras na hodinkách zatím vyzkoušené nejsou.
+
+1. Naplánuj trasu v aplikaci hodinek v telefonu a nasdílej ji. Dostaneš odkaz.
+2. Odkaz otevři v prohlížeči. Stáhne trasu jako soubor `.gpx`.
+3. Soubor otevři v AddTurn GPX, zvol **Route → Generate turns** a klikni na **Save**.
+4. Uložený soubor naimportuj do aplikace hodinek v telefonu jako trasu a synchronizuj do hodinek.
+
+### Na hodinkách
+
+![Hodinky při navigaci po trase hlásí ostré odbočení vpravo za 10 m](docs/img/watch-navigation.jpg)
+
+Při navigaci po trase hodinky hlásí pokyny ze souboru:
+
+- **Modré pole dole**: blíží se waypoint. Ukazuje jeho ikonu (tady ostré odbočení vpravo) a vzdálenost k němu (10 m).
+- **Pravé spodní pole**: zbývající vzdálenost k dalšímu waypointu.
+- Ostatní pole (tep, tempo…) závisí na tom, jak máš nastavený displej hodinek.
+
 ### Formát souboru
 
-**Soubory se ukládají ve formátu exportu ze Suunto Routeplanneru**, pokaždé jako celý nový soubor. Je to platné GPX 1.1. Formát vychází ze vzorového souboru, o kterém jeho autor tvrdí, že je pro Suunto správný. Jestli s ním hodinky Suunto pracují lépe než s dřívějším formátem, zatím vyzkoušené není:
+Aplikace při každém uložení zapíše celý nový soubor. Je to platné GPX 1.1 a obsahuje:
 
-- hlavička exportu ze Suunto Routeplanneru (`creator="Suunto Routeplanner"`, jmenný prostor `suunto-rp`, *Route created with Suunto Routeplanner*) a název trasy v metadatech i v trase;
+- hlavičku, jakou píše vlastní plánovač tras těchto hodinek (`creator="Suunto Routeplanner"`), a název trasy v metadatech i v trase;
 - waypointy ve skupinách, každá s komentářem: *Begin* a *End*, pak *Turn guidance waypoints* (odbočky s názvem a typem), pak *Route waypoints*. Body zájmu (třeba *Danger*, *Water point*) jsou v *Route waypoints* se svým typem. Waypointy nemají výšku;
-- odbočky z **Generate turns** se zapnutou volbou **Add a Crossroads waypoint at every turn** (viz *Automatické pokyny*) mají v *Turn guidance waypoints* ještě waypoint *Crossroads*, v pořadí podle trasy. Při otevření souboru je aplikace pozná podle této skupiny (křižovatka, kterou jsi přidal sám, je v *Route waypoints* a zůstává tvoje);
-- jedna trasa (`<rte>`) se všemi body trasy a jejich výškou;
-- **Write waypointIndices** (v **Settings**, výchozí vypnuto): trasa dostane i seznam Suunto Routeplanneru `suunto-rp:waypointIndices` s čísly bodů trasy s *Begin*, s každou odbočkou, s každým bodem zájmu a s *End* (bez pomocných křižovatek Crossroads). Aplikace Suunto tento seznam nezapisuje a hodinky ho zřejmě nepotřebují; může mít vliv při zpětném importu souboru do Suunto Routeplanneru.
+- se zapnutou volbou **Add a Crossroads waypoint at every turn** (viz *Automatické pokyny*) v *Turn guidance waypoints* ještě waypoint *Crossroads* ke každé odbočce z **Generate turns**, v pořadí podle trasy. Při otevření souboru je aplikace pozná podle této skupiny (křižovatka, kterou jsi přidal sám, je v *Route waypoints* a zůstává tvoje);
+- jednu trasu (`<rte>`) se všemi body trasy a jejich výškou;
+- se zapnutou volbou **Write waypointIndices** (v **Settings**, výchozí vypnuto) i seznam `suunto-rp:waypointIndices` s čísly bodů trasy s *Begin*, s každou odbočkou, s každým bodem zájmu a s *End* (bez pomocných křižovatek Crossroads). Hodinky ho zřejmě nepotřebují; může mít vliv při importu souboru do jiného plánovače tras.
 
-## Hodinky Garmin a soubory FIT
+## Soubory FIT
 
-AddTurn GPX ukládá trasy pro hodinky Garmin jako soubory FIT a soubory FIT umí i otevřít. Trase v souboru FIT se anglicky říká *course*.
+FIT je formát hodinek Garmin. Trase v souboru FIT se anglicky říká *course*. AddTurn GPX umí trasu uložit a otevřít umí trasy i zaznamenané aktivity.
 
 ### Export trasy pro hodinky Garmin
 
@@ -252,7 +290,7 @@ AddTurn GPX ukládá trasy pro hodinky Garmin jako soubory FIT a soubory FIT um�
 - Do hodinek: připoj hodinky k počítači přes USB a soubor zkopíruj do jejich složky **GARMIN/NewFiles**. Trasa se pak objeví mezi trasami v hodinkách a obrazovka s mapou ukazuje vzdálenost k další odbočce. Trasa nahraná takto v aplikaci Garmin Connect není (Garmin Connect zná jen trasy importované v něm).
 - **Garmin Connect odbočky zahodí:** při importu souboru do Garmin Connect (na webu i v aplikaci v Androidu) zůstane čára trasy a body zájmu, ale všechny pokyny k odbočení zmizí. Hodí se jen tehdy, když odbočky nepotřebuješ.
 - Soubor obsahuje všechny body trasy s výškou a waypointy jako **body trasy** (course points): odbočky jako pokyny k odbočení (vlevo, vpravo, ostře, mírně, na rozcestí vlevo / vpravo, rovně, otočit se), body zájmu s nejbližším typem Garminu (voda, jídlo, nebezpečí, vrchol, údolí, první pomoc, občerstvovací stanice, kemp, přístřešek, vyhlídka, informace, doprava), ostatní waypointy a kruhové objezdy jako obecný bod. Přenese se i název waypointu (nebo jeho typu).
-- Vynechá se: start a cíl (trasa je má sama), vygenerované waypointy *Crossroads* (pomůcka pro Suunto) a waypointy mimo trasu – hláška řekne kolik.
+- Vynechá se: start a cíl (trasa je má sama), vygenerované waypointy *Crossroads* (pomůcka jen pro soubor GPX) a waypointy mimo trasu – hláška řekne kolik.
 - **Settings → Garmin course (FIT)**: **Sport** (Running, Hiking, Cycling, Generic; výchozí Running) a **Speed** (výchozí 10 km/h), podle které dostane trasa časy pro Virtual Partner.
 
 ### Otevření souboru FIT
@@ -263,48 +301,6 @@ AddTurn GPX ukládá trasy pro hodinky Garmin jako soubory FIT a soubory FIT um�
 - Soubor uložený přes Export FIT v AddTurn GPX se otevře se stejnými waypointy: název typu, který nese, vrátí přesně ten typ (Hill, Hotel, Roundabout, Crossroads…). Start a cíl se doplní jako u každého jiného souboru; co Export FIT vynechá (vygenerované *Crossroads*, waypointy mimo trasu), v souboru není.
 - Název trasy se vezme z trasy v souboru (course); aktivita žádný nemá, dostane tedy název souboru.
 - Soubor se otevře jako *Modified*, waypointy blízko trasy se na ni přesunou jako u každého otevřeného souboru a **Save** zapíše nový soubor **GPX** (s názvem podle trasy). Soubor `.fit` se nikdy nepřepíše.
-
-## Hodinky Suunto
-
-Hodinky Suunto při navigaci po trase ukazují pokyn (odboč vlevo, na rozcestí vpravo…) a vzdálenost k němu. Dělají to ale jen u waypointů, které splňují přísné podmínky (viz [Jak Suunto čte waypointy](#jak-suunto-čte-waypointy)). Většina souborů GPX, včetně souborů z jiných plánovačů, tak skončí úplně bez pokynů. AddTurn GPX podle těchto podmínek upraví každou trasu, takže každý uložený soubor GPX je pro aplikaci Suunto připravený.
-
-**Varování!!!**
-
-1. Z hodinek Suunto testuji pouze na Race 2
-2. Na firmware 2.56.28 se mi doposud nepodařilo najít postup, který spolehlivě vede k tomu, aby hodinky ukazovaly vzdálenost k další odbočce. V tomto firmware je více chyb a cesta k úspěchu spočívá v přesně daném postupu plánování trasy. V podstatě se mi podařilo jen jednou dosáhnout toho, že pole "Vzdálenost k dalšímu POI/Waypointu" ukazovala správně vzdálenost. Bohužel jsem si nepoznamenal nastavení a od té doby nejsem schopen tento pokus zopakovat. Vím pouze, že to jde, ale netuším, jak. Počet kombinací je velmi velký...
-
-### Doporučený postup (ověřeno na hodinkách)
-
-**Aplikace Suunto → sdílený odkaz → stažený soubor GPX → AddTurn GPX → import do aplikace Suunto**
-
-Tenhle postup je vyzkoušený na skutečných hodinkách, s dřívějším formátem souboru: hodinky ukazovaly každý pokyn s jeho ikonou a vzdálenost k dalšímu. Trasy odjinud (třeba GPX export přímo ze Suunto Routeplanneru nebo z jiných plánovačů) se při otevření převedou. Tenhle převod ale zatím na hodinkách Suunto vyzkoušený není. Uložený soubor má teď formát Suunto Routeplanneru, který na hodinkách zatím vyzkoušený také není (viz [Formát souboru](#formát-souboru)).
-
-1. **Naplánuj trasu v aplikaci Suunto.**
-2. **V aplikaci Suunto trasu nasdílej.** Dostaneš odkaz ve tvaru `https://api.sports-tracker.com/apiserver/v2/routes/export/…?brand=SUUNTOAPP&format=gpx-route`.
-3. **Odkaz otevři v prohlížeči** – stáhne trasu jako soubor `.gpx` – **a soubor otevři v AddTurn GPX** přes **File → Open** (na Androidu i *Sdílet* → *AddTurn GPX*). Aplikace ho převede (viz [Co se stane při otevření souboru](#co-se-stane-při-otevření-souboru)).
-4. **Přidej pokyny:** zvol **Route → Generate turns**; odbočky se přidají hned (jedno Undo je vrátí). Nebo je přidej sám kliknutím na trasu.
-5. **Klikni na Save.** Body trasy zůstanou tak, jak je aplikace Suunto vyexportovala; soubor se uloží ve [formátu Suunto Routeplanneru](#formát-souboru).
-6. **Uložený soubor naimportuj do aplikace Suunto** jako trasu a synchronizuj do hodinek.
-7. **Nenaviguj trasu pozpátku** (viz [Rychlý postup](#rychlý-postup)).
-
-### Jak Suunto čte waypointy
-
-Podle [specifikace tras Suunto](https://apizone.suunto.com/route-description) se waypoint naimportuje, jen když:
-
-- je to `<wpt>` se **stejnými souřadnicemi jako některý bod trasy** (`rtept`/`trkpt`), nebo
-- je to bod trasy, který má `name` nebo `type`.
-
-První podmínka je nejčastější důvod, proč waypointy z ostatních souborů GPX při importu zmizí. AddTurn GPX waypointy vždy umisťuje na body trasy, souřadnice kopíruje přesně, waypointy blízko trasy při otevření souboru na trasu přesune a upozorní na každý waypoint, který na bodu trasy neleží. Waypoint jen pár metrů od trasy nebo přímo na čáře mezi dvěma vzdálenými body trasy vypadá na mapě v pořádku, ale hodinky ho ignorují. Waypoint bez názvu dá pokyn bez jména. Waypoint bez typu se stane obecným *Waypoint*. Ověřeno v praxi na hodinkách: trasu navigovaly a ukazovaly vzdálenost k dalšímu pokynu.
-
-### Na hodinkách
-
-![Hodinky Suunto při navigaci po trase hlásí ostré odbočení vpravo za 10 m](docs/img/watch-navigation.jpg)
-
-Při navigaci po trase hodinky hlásí pokyny ze souboru:
-
-- **Modré pole dole**: blíží se waypoint. Ukazuje jeho ikonu (tady ostré odbočení vpravo) a vzdálenost k němu (10 m).
-- **Pravé spodní pole**: zbývající vzdálenost k dalšímu waypointu.
-- Ostatní pole (tep, tempo…) závisí na tom, jak máš nastavený displej hodinek.
 
 ## Instalace na telefon a provoz offline
 
@@ -361,6 +357,6 @@ Při výběru odbočky šipkami nebo na mapě se seznam posune tak, aby byla odb
 
 - Celá aplikace je jeden soubor `index.html` (HTML, CSS a JavaScript) bez build kroku a bez závislostí kromě přiloženého Leafletu. `sw.js` je service worker pro provoz offline. Při každé změně souborů aplikace zvyš `CACHE_NAME`.
 - Spouštěj ji přes HTTP, například `python3 -m http.server` ve složce projektu, a otevři `http://localhost:8000`. Při otevření přímo ze souboru (`file://`) OpenStreetMap mapové dlaždice blokuje.
-- `samples/` obsahuje testovací soubory GPX: exporty ze Suunto, všechny typy odboček, kruhové objezdy a body zájmu, waypointy v bodech trasy, soubor ve `windows-1250` a vadné soubory.
+- `samples/` obsahuje testovací soubory GPX: exporty z jiných aplikací, všechny typy odboček, kruhové objezdy a body zájmu, waypointy v bodech trasy, soubor ve `windows-1250` a vadné soubory.
 - `tests/` obsahuje automatické testy. Spouštějí se příkazem `node tests/run.mjs tests/tiles.json tests/generator.json tests/editing.json tests/clicks.json tests/categories.json tests/planner.json tests/settings.json tests/shared.json tests/routeedit.json tests/passes.json tests/offline.json`, viz [tests/README.md](tests/README.md).
 - `docs/dev/` obsahuje vývojové poznámky: rozhodnutí o návrhu, postup a seznam úkolů.

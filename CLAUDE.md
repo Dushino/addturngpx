@@ -23,7 +23,8 @@ jsou v `docs/dev/`; tady je jen to, co je potřeba vědět hned.
   bez build kroku, PWA (`manifest.json`, `sw.js` network-first).
 - Hosting: GitHub Pages (https://github.com/Dushino/addturngpx).
 - **Tři rovnocenné druhy souborů (rozhodnutí uživatele 2026-12-17):** obecné GPX, FIT (Garmin) a GPX upravené pro
-  Suunto. V dokumentaci nepopisovat aplikaci jako primárně pro Suunto.
+  Suunto. V dokumentaci ani v aplikaci Suunto nezmiňovat, kde to není nutné: jen název druhu souboru, jeho oddíl
+  v README a volba *waypointIndices*; místo „Suunto Routeplanner“ psát „jiný plánovač tras“.
 - **Původní účel:** doplnit do tras pro hodinky Suunto waypointy s ikonami odboček, aby hodinky
   ukazovaly vzdálenost k další odbočce. Waypoint Suunto načte jen tehdy, když má
   souřadnice textově shodné s některým `rtept`/`trkpt` (nebo bod trasy sám má name/type).
@@ -127,6 +128,7 @@ jsou v `docs/dev/`; tady je jen to, co je potřeba vědět hned.
 - **Účet Suunto (analýza 2026-12-17, uzavřeno):** propojení s účtem se dělat nebude (rozhodnutí uživatele) – oficiální Cloud API jen z prohlížeče nejde, viz DESIGN.md → „Propojení s účtem Suunto“. Suunto Routeplanner nefunguje (2026-12-17).
 - **Cyklus 96 (2026-12-17):** README (EN i CZ) – aplikace už není popsaná jako primárně pro Suunto: tabulka tří rovnocenných druhů souborů (obecné GPX, FIT / Garmin, GPX pro Suunto), obecný *Quick start*, samostatné oddíly *General GPX files*, *Garmin watches and FIT files*, *Suunto watches* (sem přesunuto varování a doporučený postup). Jen dokumentace, aplikace beze změny (v128). Čeká na potvrzení uživatele.
 - **Cyklus 97 (2026-12-17):** totéž v aplikaci – popis v `manifest.json` (GPX a FIT, Garmin i Suunto), pole *Route name (shown on the watch)*, varování u waypointů mimo trasu „ignored by Suunto and Export FIT“, neznámý typ „treated as a plain Waypoint“, soubor bez trasy; texty platné jen pro Suunto zůstaly. Snímky `overview`, `generator`, `editor` znovu (v129). Testy 457/457. Čeká na test uživatele.
+- **Cyklus 98 (2026-12-17):** README (EN i CZ) rozlišuje *General GPX*, *GPX modified for Suunto* a *FIT* (tabulka co to je / otevření / uložení, tři oddíly); Suunto z ostatních textů pryč, i z hlášek aplikace („the watch will ignore it“), z nápovědy *Write waypointIndices* a z popisu v manifestu (v130). Testy 457/457. Čeká na test uživatele.
 - **Plánovač tras (rozhodnutí uživatele 2026-10-30):** GraphHopper s vlastním API klíčem každého
   uživatele (ne BRouter/Valhalla, ne sdílený klíč), nezávisle na testech na hodinkách. Výstup dál
   formát test51. Viz `docs/dev/DESIGN.md` → „Rozhodnutí: GraphHopper s vlastním klíčem“. Cykly 25–26 potvrzeny,

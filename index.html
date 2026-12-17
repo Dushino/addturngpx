@@ -782,7 +782,7 @@
     <section>
       <h3>Opening a file</h3>
       <div class="gen-row"><label class="gen-num">Snap waypoints to the route within <input type="number" id="set-snap" min="0" max="200" step="5"> <span>m</span></label></div>
-      <p class="hint">Suunto ignores a waypoint that is not exactly on a point of the route, and Export FIT leaves it out, even when it looks as if it were on the route line. When a file is opened, every waypoint up to this far from the route line is moved to the nearest place on it; a new route point is added there if needed (the shape of the route doesn’t change). Undo reverts it. Waypoints farther away stay where they are and are marked red. 0 = off.</p>
+      <p class="hint">The watch ignores a waypoint that is not exactly on a point of the route, and Export FIT leaves it out, even when it looks as if it were on the route line. When a file is opened, every waypoint up to this far from the route line is moved to the nearest place on it; a new route point is added there if needed (the shape of the route doesn’t change). Undo reverts it. Waypoints farther away stay where they are and are marked red. 0 = off.</p>
     </section>
     <section>
       <h3>Snap to roads</h3>
@@ -806,7 +806,7 @@
     <section>
       <h3>Saved file</h3>
       <label class="set-check"><input type="checkbox" id="set-indices"> Write waypointIndices</label>
-      <p class="hint">Adds the Suunto Routeplanner list <code>suunto-rp:waypointIndices</code> to the route: the numbers of the route points with the start, every turn, every point of interest and the finish. The watch doesn’t seem to need it (the Suunto app doesn’t write it); it may matter when you import the file back into Suunto Routeplanner.</p>
+      <p class="hint">Adds the list <code>suunto-rp:waypointIndices</code> to the route: the numbers of the route points with the start, every turn, every point of interest and the finish. The watch doesn’t seem to need it; it may matter when you import the file into another route planner.</p>
     </section>
     <p id="app-version" class="hint" hidden></p>
   </div>
@@ -2957,7 +2957,7 @@ function renderGpx(fit){
         item.pos = a.pos;
         item.bearing = a.bearing;
         // Varování jen když trasa existuje; soubor bez trasy hlásí panel
-        item.warn = trackLines.length && !a.onRoute ? "Not on a route point – ignored by Suunto and Export FIT (" +
+        item.warn = trackLines.length && !a.onRoute ? "Not on a route point – the watch will ignore it (" +
           (a.dist < 0.005 ? "on the line between two route points" : fmtDist(a.dist) + " from the route") + ")" : null;
         item.typeWarn = typeWarning(item.type);
       }
@@ -3160,13 +3160,13 @@ function renderPanel(stats){
   }
   if (noRoute) lines.push("No track or route in this file.");
   for (const l of lines) text.append(el("div", "meta", l));
-  if (noRoute && wptItems.length) text.append(el("div", "meta warn", "⚠ Without a route, Suunto won’t import the waypoints and Export FIT isn’t available."));
+  if (noRoute && wptItems.length) text.append(el("div", "meta warn", "⚠ Without a route, the waypoints can’t be used for navigation."));
   const routeCount = stats.trk + stats.rte;
-  if (routeCount > 1) text.append(el("div", "meta warn", `⚠ ${routeCount} tracks/routes in this file – Suunto imports each one as a separate route.`));
+  if (routeCount > 1) text.append(el("div", "meta warn", `⚠ ${routeCount} tracks/routes in this file – another app may import each one as a separate route.`));
   const redLen = stats.redLen || 0;
   if (redLen) text.append(el("div", "meta warn off", `⚠ ${fmtKm(redLen)} of the route could not be snapped to roads (red).`));
   const off = wptItems.filter(w => w.warn).length;
-  if (off) text.append(el("div", "meta warn off", `⚠ ${off === 1 ? "1 waypoint is" : off + " waypoints are"} not on the route – ignored by Suunto and Export FIT. Use Snap to the route in the waypoint editor.`));
+  if (off) text.append(el("div", "meta warn off", `⚠ ${off === 1 ? "1 waypoint is" : off + " waypoints are"} not on the route – the watch will ignore ${off === 1 ? "it" : "them"}. Use Snap to the route in the waypoint editor.`));
   const close = el("button");
   close.title = "Close file";
   close.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -3617,9 +3617,9 @@ function snapOnOpen(){
     try{ r = snapWaypointsText(snapSettings().snapMax); }catch(e){ console.warn("Could not snap the waypoints:", e); }
     if (r?.moved) {
       commitEdit(r.text, null);
-      msgs.push(`${r.moved === 1 ? "1 waypoint was" : r.moved + " waypoints were"} moved onto the route (up to ${fmtDist(r.maxD)}), so that Suunto and Export FIT don’t ignore ${r.moved === 1 ? "it" : "them"}. Undo reverts it.`);
+      msgs.push(`${r.moved === 1 ? "1 waypoint was" : r.moved + " waypoints were"} moved onto the route (up to ${fmtDist(r.maxD)}), so that the watch doesn’t ignore ${r.moved === 1 ? "it" : "them"}. Undo reverts it.`);
     }
-    if (r?.far) msgs.push(`${r.far === 1 ? "1 waypoint is" : r.far + " waypoints are"} farther from the route, so Suunto and Export FIT ignore ${r.far === 1 ? "it" : "them"} (marked red).`);
+    if (r?.far) msgs.push(`${r.far === 1 ? "1 waypoint is" : r.far + " waypoints are"} farther from the route, so the watch will ignore ${r.far === 1 ? "it" : "them"} (marked red).`);
   }
   if (msgs.length) showToast(msgs.join(" "), 6000 + 3000 * msgs.length);
 }

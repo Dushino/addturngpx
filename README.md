@@ -8,13 +8,13 @@ AddTurn GPX is an editor of routes for navigation. It adds turn instructions and
 
 It works with three kinds of files:
 
-| Files | What the app does | How to save |
-| --- | --- | --- |
-| **GPX from any source** | Opens routes and tracks from route planners, GPS devices or race websites. You can edit the route line and the waypoints, snap a recording to roads, generate turns and reverse the route. | **File → Save**: a standard GPX 1.1 file, see [General GPX files](#general-gpx-files) |
-| **FIT** (Garmin) | Opens courses and recorded activities. Exports any open route as a course with turn instructions for Garmin watches. | **File → Export FIT**, see [Garmin watches and FIT files](#garmin-watches-and-fit-files) |
-| **GPX for Suunto** | Adjusts any open route to Suunto's strict rules, so that the Suunto app imports its turns and points of interest. | **File → Save**: the same GPX file, no setting needed, see [Suunto watches](#suunto-watches) |
+| File | What it is | Open | Save |
+| --- | --- | --- | --- |
+| **General GPX** | A route or a track from any source: a route planner, a GPS device, a race website. See [General GPX files](#general-gpx-files). | **File → Open** | As the GPX in the next row, which other apps and devices can read too |
+| **GPX modified for Suunto** | A standard GPX file arranged so that the watch announces the turns in it. See [GPX modified for Suunto](#gpx-modified-for-suunto). | **File → Open** | **File → Save** |
+| **FIT** | A course for a Garmin watch, or an activity recorded by a watch. See [FIT files](#fit-files). | **File → Open** | **File → Export FIT** (a course with turns) |
 
-You can open one kind and save another, for example make a Garmin course from the GPX file of a race, or a GPX file from a FIT activity.
+You can open one kind and save another, for example make a course for a Garmin watch from the GPX file of a race, or a GPX file from a FIT activity.
 
 ![AddTurn GPX with a route and generated turn instructions](docs/img/overview.jpg)
 
@@ -22,8 +22,8 @@ You can open one kind and save another, for example make a Garmin course from th
 
 **What has been tested on a watch:**
 
-- **Garmin**: a course copied to the watch by USB shows the turns with the right icon and distance. Navigating a whole route hasn't been tried yet.
-- **Suunto**: tested only on a Race 2. With firmware 2.56.28 the distance to the next turn is not reliable, so read the [warning](#suunto-watches) first.
+- **FIT**: a course copied to a Garmin watch by USB shows the turns with the right icon and distance. Navigating a whole route hasn't been tried yet.
+- **GPX modified for Suunto**: read the [warning about the watch firmware](#gpx-modified-for-suunto) first.
 
 ## Quick start
 
@@ -31,8 +31,8 @@ You can open one kind and save another, for example make a Garmin course from th
 2. **If the route was recorded** by a watch or a GPS device, choose **Route → Snap to roads** first, so that it runs exactly along the roads and paths of the map.
 3. **Add the turns:** choose **Route → Generate turns**; they are added at once (one Undo removes them). Or add turns and points of interest yourself by clicking the route.
 4. **Save the route for your device:**
-   - **Garmin watch**: **File → Export FIT**, then copy the file to the watch by USB (see [Garmin watches and FIT files](#garmin-watches-and-fit-files)).
-   - **Suunto watch**: **Save**, then import the file into the Suunto app (see [Suunto watches](#suunto-watches)).
+   - **Garmin watch**: **File → Export FIT**, then copy the file to the watch by USB (see [FIT files](#fit-files)).
+   - **Suunto watch**: **Save**, then import the file into the phone app of the watch (see [GPX modified for Suunto](#gpx-modified-for-suunto)).
    - **Another device or app**: **Save**, then open the GPX file there (see [General GPX files](#general-gpx-files)).
 
 > **⚠ Don't navigate the route in reverse.** The instructions are written for the direction of the route. If you choose on the watch to follow the route backwards, they no longer match: a "turn right" becomes a left turn when you come from the other side. To go the other way, use **Route → Reverse route** (see [Reversing the route](#reversing-the-route)) and save the reversed route.
@@ -71,7 +71,7 @@ Then plan the route:
 Good to know:
 
 - GraphHopper's free plan is for **non-commercial use**, gives 500 credits a day and has a limit per minute. Adding a point usually costs 1 credit, moving one up to 2, and Undo costs nothing. If you hit the per-minute limit, the app waits and continues by itself.
-- **On a Suunto watch**, a route planned here hasn't been tested yet (see [Recommended workflow](#recommended-workflow-tested-on-a-watch)).
+- When the route is finished, continue with adding the turns and saving (see [Quick start](#quick-start)).
 
 ## The screen
 
@@ -99,7 +99,7 @@ The layout adapts to the screen (computer, tablet, phone), and the controls foll
 | Red circle with a symbol | Safety: danger, avalanche, emergency, aid station |
 | Purple circle with a pin | Plain waypoint (no type, or a type the app doesn't know) |
 | Green **▶** / red **flag** | *Begin* and *End* – the start and end of the route. Shown but not editable. |
-| Grey with a red outline and a red **!** | **The waypoint is not on a route point, so Suunto ignores it and Export FIT leaves it out** – even when it looks as if it were on the route line. The list shows in red how far it is from the route, the panel says how many such waypoints there are, and the editor has a *Snap to the route* button, which moves it to the nearest place on the route line (adding a route point there if needed). Waypoints close to the route are moved onto it when the file is opened (see [What happens when you open a file](#what-happens-when-you-open-a-file)). |
+| Grey with a red outline and a red **!** | **The waypoint is not on a route point, so the watch will ignore it and Export FIT leaves it out** – even when it looks as if it were on the route line. The list shows in red how far it is from the route, the panel says how many such waypoints there are, and the editor has a *Snap to the route* button, which moves it to the nearest place on the route line (adding a route point there if needed). Waypoints close to the route are moved onto it when the file is opened (see [What happens when you open a file](#what-happens-when-you-open-a-file)). |
 | Red route line | A part of the route that **Snap to roads** couldn't put on a road or path of the map (see *Snapping a recorded route to roads*). |
 | Blue ring, slightly larger | The selected waypoint (it keeps the colour of its type) |
 | Small, slightly faded turquoise circle | A *Crossroads* waypoint made by **Generate turns** (see *Automatic turn instructions*). It lies below the other markers. |
@@ -108,10 +108,10 @@ The layout adapts to the screen (computer, tablet, phone), and the controls foll
 
 **Several waypoints at one place.** They are shown as a dark circle with their count, with small icons of the waypoints around it, placed the same way as the panels described below. Click the dark circle and lines lead from the place to small panels with the icon of each waypoint: two make a V (1 on the left, 2 on the right), three or more a circle with 1 at the top, going clockwise in the order along the route. The circle grows when more waypoints don't fit. Where the route passes the place more than once, each panel also shows the number of the pass. Click a panel to edit its waypoint, or drag it to move the waypoint. Choosing one of the waypoints in the list unfolds the place by itself. A click elsewhere on the map, Esc, closing the editor or choosing another waypoint folds it again. **Begin and End** join the place too, for example on a loop route (or after *Back to start*), where they lie at the same point: their small icons (green ▶, red flag) show that the route starts and ends there. Begin and End can be selected in the panels, but not moved.
 
-The app uses Suunto's 78 waypoint types, and each has its own icon. Export FIT turns them into the closest Garmin types. In the editor, points of interest are listed under the same groups. Other warnings in the list:
+There are 78 waypoint types, and each has its own icon. Export FIT turns them into the closest Garmin types. In the editor, points of interest are listed under the same groups. Other warnings in the list:
 
-- **Unknown type**: the app and Suunto treat the waypoint as a plain *Waypoint*.
-- **Several tracks or routes in one file**: Suunto imports each one as a separate route.
+- **Unknown type**: the waypoint is treated as a plain *Waypoint*.
+- **Several tracks or routes in one file**: another app may import each one as a separate route.
 
 ## Editing the route
 
@@ -148,7 +148,7 @@ The app uses Suunto's 78 waypoint types, and each has its own icon. Export FIT t
   - **Name** (optional). Watches may shorten long names. Every new turn gets the text of its instruction as its name, for example *Bear right*, whether you add it by hand or with the generator. When you change the type, this text changes with it. A name you wrote yourself stays.
   - **Delete waypoint**, with a confirmation.
 - **Drag** a marker with the mouse (on a computer). It snaps to the route when you drop it.
-- **A place the route passes more than once** (an out-and-back route, a spur there and back): when you add or drop a waypoint there, the app asks **which pass** it is for – each button shows the order, the distance from the start and an arrow for the direction of travel, and the map highlights the last 80 m of the route before the place on that pass. The waypoint editor of a waypoint on such a place has a **Pass** row to move it to another pass. Suunto matches a waypoint to the route by its coordinates, so the pass is told by the order of the waypoints in the file; where the order can't tell it (no waypoint between the passes), the waypoint gets its own route point 1 m before the place, on the chosen pass. The shape of the route doesn't change.
+- **A place the route passes more than once** (an out-and-back route, a spur there and back): when you add or drop a waypoint there, the app asks **which pass** it is for – each button shows the order, the distance from the start and an arrow for the direction of travel, and the map highlights the last 80 m of the route before the place on that pass. The waypoint editor of a waypoint on such a place has a **Pass** row to move it to another pass. In a GPX file only the coordinates tie a waypoint to the route, so the pass is told by the order of the waypoints in the file; where the order can't tell it (no waypoint between the passes), the waypoint gets its own route point 1 m before the place, on the chosen pass. The shape of the route doesn't change.
 - **Undo / Redo**: every change can be undone, including automatic generation as a single step.
 - **Modified** next to the file name means the changes haven't been saved to a file yet. The app asks before you close the file or open another one.
 
@@ -185,7 +185,7 @@ For a recorded route: open it → Snap to roads → Generate turns → Save.
 - **A junction right at a U-turn** (the route turns back a few metres past a junction): the way there and the way back are judged separately, and the instructions at the junction are added together with the *U-turn*, even closer than the minimum spacing – for example *U-turn* and 5 m later *Keep left at fork*, where the way back is not the way you came. If the route turns back right in the junction, it depends on the way out: on another way than you came in on it is a sharp turn – one *Sharp left / right* right at the junction, no *U-turn*, however close the two ways are. On the same way it is a *U-turn*, and the way back is judged as if you arrived from the far side of the way you came in on – that way counts as another way, because you could go back along it – with that instruction placed 4 m after the *U-turn*.
 - **Turns in advance** (default 0 m, up to 100 m), also in **Settings**: each generated turn is placed this far before its junction, on a new route point, so the watch announces it earlier. The route keeps its shape. The distance is shortened so that the turn never comes before the previous junction (or waypoint) – otherwise you could take the wrong way one junction too early. On an out-and-back route the turn there and the turn back at the same junction then get different points. After changing it, press **Generate turns** again.
 - **Narrow fork angle** (in **Settings**, default 25°, 0–45°): where the route goes almost straight on (sector A), another way that leads ahead within this angle of the route makes the junction a narrow fork – *Keep left / right at fork*, even when that way is just beyond sector A (for example the route 13° to the right and a path 34° to the right). A smaller angle gives fewer such instructions, a larger one more; 0 = only ways in sector A count. After changing it, press **Generate turns** again.
-- **Add a Crossroads waypoint at every turn** and **Crossroads in advance** (in **Settings**, off and 0 m by default) – an experiment for Suunto watches: after the turns are generated, every turn gets a waypoint of the type *Crossroads* with the same name as the turn, exactly this far back along the route from the turn waypoint (with *Turns in advance* from the moved turn). The idea is that the watch then shows the distance to the next turn in the field for the distance to the next point of interest / waypoint, while turn-by-turn navigation keeps working. Not tested on the watch yet. The two waypoints are in the file in the order along the route: the Crossroads waypoint first; at 0 m both are at the same place and the turn comes first. The Crossroads waypoints are shown in the app smaller than other waypoints and marked *generated* in the list, and the next **Generate turns** replaces them like the turns. Once you change one by hand (name, type or place), it becomes your own waypoint: shown normally and kept by **Generate turns**. Turns you add by hand don't get one. No Crossroads waypoint is added where it would lie 20 m or less along the route after the previous waypoint (a turn, a point of interest, your own Crossroads or the start), or even before it: the watch shows the distance to the turn by itself in the last 20 m, and an extra point there would only get mixed up with the previous one. A Crossroads waypoint, even your own, never stops a turn from being generated.
+- **Add a Crossroads waypoint at every turn** and **Crossroads in advance** (in **Settings**, off and 0 m by default) – an experiment: after the turns are generated, every turn gets a waypoint of the type *Crossroads* with the same name as the turn, exactly this far back along the route from the turn waypoint (with *Turns in advance* from the moved turn). The idea is that the watch then shows the distance to the next turn in the field for the distance to the next point of interest / waypoint, while turn-by-turn navigation keeps working. Not tested on the watch yet. The two waypoints are in the file in the order along the route: the Crossroads waypoint first; at 0 m both are at the same place and the turn comes first. The Crossroads waypoints are shown in the app smaller than other waypoints and marked *generated* in the list, and the next **Generate turns** replaces them like the turns. Once you change one by hand (name, type or place), it becomes your own waypoint: shown normally and kept by **Generate turns**. Turns you add by hand don't get one. No Crossroads waypoint is added where it would lie 20 m or less along the route after the previous waypoint (a turn, a point of interest, your own Crossroads or the start), or even before it: the watch shows the distance to the turn by itself in the last 20 m, and an extra point there would only get mixed up with the previous one. A Crossroads waypoint, even your own, never stops a turn from being generated.
 - **Check of the instruction**: finally each junction is looked at the way someone on the spot sees it – the directions of the ways 5 m from the junction against the way you arrive on (so a road that already bends before the junction counts as bending). If the route is the least bent way, goes on no more than 67.5° to the side, is at least 20° ahead of the next way and all other ways go off by 60° or more, it is simply the way on and **gets no instruction** (a *Turn right* there would point you to another way). If no instruction came out but another way is clearly the one straight on (at least 30° ahead of the next) and the route leaves it, an instruction is **added** by that angle (for example at a roundabout exit). Narrow forks and T junctions keep their instructions.
 - Roundabouts can't be detected from the network shape, so add them by hand if you need them.
 - Generating needs an internet connection the first time. Loading the map tiles usually takes a second or two. If a source fails, the app tries the next one automatically and shows its progress; the Overpass server is often busy, so it gets up to 3 attempts. If everything fails, the message says why; press **Generate turns** again later.
@@ -199,7 +199,10 @@ Where a turn is missing, add a waypoint at the place (or select one nearby). **C
 
 ## Saving
 
-**Save** always writes a GPX file, also for a route opened from a FIT file. The same file is meant for Suunto watches and for other apps and devices. For a Garmin watch, use **File → Export FIT** (see [Garmin watches and FIT files](#garmin-watches-and-fit-files)).
+- **File → Save** always writes a GPX file, also for a route opened from a FIT file. It is the [GPX modified for Suunto](#gpx-modified-for-suunto), which other apps and devices read as a standard GPX file.
+- **File → Export FIT** writes a FIT file for a Garmin watch (see [FIT files](#fit-files)).
+
+How Save works:
 
 - **Save** (Ctrl+S):
   - In Chrome and Edge on a computer, Save overwrites the GPX file you opened.
@@ -207,13 +210,13 @@ Where a turn is missing, add a waypoint at the place (or select one nearby). **C
   - In other browsers and on phones, the file is downloaded.
 - **Save as…** (Ctrl+Shift+S) always asks for a new file.
 - When a new file is created (Save as…, or a download), its name is suggested from the route name, for example *Morning loop.gpx*.
-- **On a phone**: Save the file, then open it from *Downloads* in the app you navigate with, for example the Suunto app.
+- **On a phone**: Save the file, then open it from *Downloads* in the app you navigate with.
 
 ## General GPX files
 
 You can open a GPX file from any source: a route planner, a GPS device, a watch or the website of a race. Editing, Snap to roads, Generate turns, Reverse route and Export FIT work the same for all of them.
 
-The saved file is a **standard GPX 1.1 file**, so other apps and devices can read it too. What it contains for Suunto (see [File format](#file-format)) is allowed by the standard. Good to know if you use the file elsewhere:
+The app doesn't save the file back in its original form: Save writes the [modified GPX](#gpx-modified-for-suunto). That is still a **standard GPX 1.1 file**, so other apps and devices can read it. Good to know if you use it there:
 
 - **One route.** The file has a single route (`<rte>`), also when you opened a track (`<trk>`) or a file with several routes. An app that reads only tracks won't show it.
 - **Turns are waypoints** with a name (*Turn left*) and a type (`Left_turn`). Whether another app announces them as turns, or only shows them as waypoints, depends on that app.
@@ -222,7 +225,7 @@ The saved file is a **standard GPX 1.1 file**, so other apps and devices can rea
 ### What happens when you open a file
 
 - **A file saved by AddTurn GPX opens unchanged.** Files saved by earlier versions also have an extra *Waypoint N* point next to every turn. These are removed when you open the file, so it is marked *Modified*; save it to write it without them.
-- **Any other file is converted when you open it**, for example a route shared from the Suunto app, a GPX export from Suunto Routeplanner or another planner, or a track. The app converts it silently and only marks the file as *Modified*. Save it to keep the result. The app takes from it:
+- **Any other file is converted when you open it**, for example a route shared from another app, a GPX export from another route planner, or a track. The app converts it silently and only marks the file as *Modified*. Save it to keep the result. The app takes from it:
   - all the points of the original routes and tracks, each with its position and elevation, as one route;
   - waypoints in route order, from *Begin* to *End*, with their name, description and type. *Begin* and *End* are added if the file has none. Route points that carried a name or type become separate waypoints;
   - the route name.
@@ -231,19 +234,54 @@ The saved file is a **standard GPX 1.1 file**, so other apps and devices can rea
 - A file in an encoding other than UTF-8 (for example `windows-1250`) is read correctly and saved as UTF-8.
 - **Waypoints close to the route are moved onto it**, in every file you open (also one saved by AddTurn GPX). A waypoint up to 20 m from the route line (**Settings → Opening a file**, 0 = off) goes to the nearest place on the line: onto a route point if one is within 1 m, otherwise onto a new route point added there (the shape of the route doesn't change, the elevation is taken between its neighbours). Where the route passes the place more than once (out and back), the waypoint goes onto the pass between its neighbours in the file. A waypoint whose coordinates match a route point but are written differently (`49.12345` / `49.123450`) gets the route point's text. The app says how many waypoints it moved and how far, and one **Undo** reverts it. Waypoints farther away stay where they are and are marked red.
 
+## GPX modified for Suunto
+
+A Suunto watch announces a turn only if its waypoint in the GPX file meets strict conditions, and most GPX files, including many made in other route planners, don't meet them. **File → Save** therefore arranges every file so that it does:
+
+- **Every turn and point of interest lies exactly on a route point**, with the same coordinates. A waypoint only a few metres off the route, or on the line between two route points far apart, looks fine on a map, but the watch ignores it. The app always places waypoints on route points, moves waypoints close to the route onto it when you open a file, and marks the others red.
+- **Every turn has a type that the watch knows**, and a name. A waypoint with no type becomes a plain *Waypoint*.
+
+The conditions come from the [description of the route format](https://apizone.suunto.com/route-description). There is nothing to set.
+
+**Warning!!!**
+
+1. I test only on a Race 2.
+2. On firmware 2.56.28 I haven't yet found a procedure that reliably makes the watch show the distance to the next turn. This firmware has several bugs, and getting it to work depends on following an exact route-planning procedure. I have managed only once to get the "Distance to next POI/waypoint" field to show the correct distance. Unfortunately, I didn't write down the settings, and since then I haven't been able to repeat it. All I know is that it can work, but I don't know how. The number of possible combinations is very large...
+
+### Getting it to the watch
+
+Import the saved file as a route into the phone app of the watch and sync it to the watch.
+
+This is the whole procedure that has been tested on the watch, with an earlier version of the file format: the watch showed each instruction with its icon and the distance to the next one. The current format and routes from other route planners haven't been tested on the watch yet.
+
+1. Plan the route in the phone app of the watch and share it there. You get a link.
+2. Open the link in your browser. It downloads the route as a `.gpx` file.
+3. Open the file in AddTurn GPX, choose **Route → Generate turns** and click **Save**.
+4. Import the saved file into the phone app as a route and sync it to the watch.
+
+### On the watch
+
+![A watch navigating a route and announcing a sharp right turn 10 m ahead](docs/img/watch-navigation.jpg)
+
+While you navigate the route, the watch announces the instructions from the file:
+
+- **Blue bar at the bottom**: a waypoint is coming up. It shows the waypoint's icon (here a sharp right turn) and the distance to it (10 m).
+- **Bottom right field**: the remaining distance to the next waypoint.
+- The other fields (heart rate, pace, …) depend on how you set up the watch display.
+
 ### File format
 
-**Files are saved in the format of a Suunto Routeplanner export**, as a complete new file each time. It is valid GPX 1.1. It follows a sample file said to be the right format for Suunto; whether a Suunto watch handles it better than the earlier format hasn't been tested yet:
+The app writes a complete new file each time you save. It is valid GPX 1.1 and contains:
 
-- the header of a Suunto Routeplanner export (`creator="Suunto Routeplanner"`, the `suunto-rp` namespace, *Route created with Suunto Routeplanner*) and the route name in the metadata and the route;
+- the header that the watch's own route planner writes (`creator="Suunto Routeplanner"`) and the route name in the metadata and the route;
 - waypoints in groups, each with a comment: *Begin* and *End*, then *Turn guidance waypoints* (the turns with their name and type), then *Route waypoints*. Points of interest (for example *Danger*, *Water point*) are in *Route waypoints* with their own type. Waypoints have no elevation;
-- turns made by **Generate turns** with **Add a Crossroads waypoint at every turn** switched on (see *Automatic turn instructions*) each have a *Crossroads* waypoint in *Turn guidance waypoints* too, in the order along the route. When the file is opened, the app recognises them by that group (a Crossroads waypoint you added yourself is in *Route waypoints* and stays yours);
+- with **Add a Crossroads waypoint at every turn** switched on (see *Automatic turn instructions*), also a *Crossroads* waypoint in *Turn guidance waypoints* for every turn made by **Generate turns**, in the order along the route. When the file is opened, the app recognises them by that group (a Crossroads waypoint you added yourself is in *Route waypoints* and stays yours);
 - one route (`<rte>`) with all route points and their elevation;
-- **Write waypointIndices** (in **Settings**, off by default): the route also gets the Suunto Routeplanner list `suunto-rp:waypointIndices` with the numbers of the route points with *Begin*, every turn, every point of interest and *End* (not the extra Crossroads waypoints). The Suunto app doesn't write this list and the watch doesn't seem to need it; it may matter when you import the file back into Suunto Routeplanner.
+- with **Write waypointIndices** switched on (in **Settings**, off by default), also the list `suunto-rp:waypointIndices` with the numbers of the route points with *Begin*, every turn, every point of interest and *End* (not the extra Crossroads waypoints). The watch doesn't seem to need it; it may matter when you import the file into another route planner.
 
-## Garmin watches and FIT files
+## FIT files
 
-AddTurn GPX saves routes for Garmin watches as FIT files and can open FIT files too. The route in a FIT file is called a **course**.
+FIT is the format of Garmin watches. A route in a FIT file is called a **course**. AddTurn GPX can save a course and open both courses and recorded activities.
 
 ### Exporting a course for a Garmin watch
 
@@ -252,7 +290,7 @@ AddTurn GPX saves routes for Garmin watches as FIT files and can open FIT files 
 - To get it to the watch: connect the watch to a computer by USB and copy the file to its **GARMIN/NewFiles** folder. The course then appears among the watch's courses and the map screen shows the distance to the next turn. A course copied this way doesn't appear in the Garmin Connect app.
 - **Garmin Connect drops the turns:** importing the file in Garmin Connect (web *Training & Planning → Courses → Import*, or the Android app) keeps the route and the points of interest, but removes all turn instructions. Use it only if you don't need the turns.
 - The course has all route points with their elevation, and the waypoints as **course points**: turns become turn instructions (left, right, sharp, bear = slight, keep left / right at fork, straight on, U-turn), points of interest get the closest Garmin type (water, food, danger, summit, valley, first aid, aid station, campsite, shelter, overlook, info, transport), other waypoints and roundabouts a general point. The name of the waypoint (or of its type) goes with it.
-- Left out: start and finish (a course has them anyway), the generated *Crossroads* waypoints (a Suunto aid) and waypoints away from the route – the message says how many.
+- Left out: start and finish (a course has them anyway), the generated *Crossroads* waypoints (an aid for the GPX file only) and waypoints away from the route – the message says how many.
 - **Settings → Garmin course (FIT)**: **Sport** (Running, Hiking, Cycling, Generic; default Running) and **Speed** (default 10 km/h), which gives the course its times for the Virtual Partner.
 
 ### Opening a FIT file
@@ -263,48 +301,6 @@ AddTurn GPX saves routes for Garmin watches as FIT files and can open FIT files 
 - A file exported by AddTurn GPX opens with the same waypoints: the name of the type it carries gives the exact type back (Hill, Hotel, Roundabout, Crossroads…). Start and finish are added as in any other file; what Export FIT leaves out (generated *Crossroads*, waypoints away from the route) is not in the file.
 - The route name is the course name; an activity has none, so it gets the file name.
 - The file opens as *Modified*, waypoints close to the route are moved onto it as in any file you open, and **Save** writes a new **GPX** file (named after the route). The `.fit` file is never overwritten.
-
-## Suunto watches
-
-Suunto watches show an instruction (turn left, keep right at a fork, …) and the distance to it while you navigate a route. They only do that for waypoints that meet strict conditions, though (see [How Suunto reads waypoints](#how-suunto-reads-waypoints)), and most GPX files, including many made in other planners, end up with no instructions at all. AddTurn GPX adjusts every route to these conditions, so any GPX file you save is ready for the Suunto app.
-
-**Warning!!!**
-
-1. Of the Suunto watches, I test only on a Race 2.
-2. On firmware 2.56.28 I haven't yet found a procedure that reliably makes the watch show the distance to the next turn. This firmware has several bugs, and getting it to work depends on following an exact route-planning procedure. I have managed only once to get the "Distance to next POI/waypoint" field to show the correct distance. Unfortunately, I didn't write down the settings, and since then I haven't been able to repeat it. All I know is that it can work, but I don't know how. The number of possible combinations is very large...
-
-### Recommended workflow (tested on a watch)
-
-**Suunto app → shared link → downloaded GPX file → AddTurn GPX → import into the Suunto app**
-
-This is the path that has been tested on a real watch, with the earlier file format: the watch showed each instruction with its icon and the distance to the next one. Routes from other places (for example a GPX export straight from Suunto Routeplanner, or other planners) are converted when you open them, but this conversion hasn't been tested on a Suunto watch yet. The saved file now uses the Suunto Routeplanner format, which hasn't been tested on a watch yet either (see [File format](#file-format)).
-
-1. **Plan the route in the Suunto app.**
-2. **Share the route in the Suunto app.** You get a link like `https://api.sports-tracker.com/apiserver/v2/routes/export/…?brand=SUUNTOAPP&format=gpx-route`.
-3. **Open the link in your browser** – it downloads the route as a `.gpx` file – **and open the file in AddTurn GPX** with **File → Open** (on Android also *Share* → *AddTurn GPX*). The app converts it (see [What happens when you open a file](#what-happens-when-you-open-a-file)).
-4. **Add the instructions:** choose **Route → Generate turns**; the turns are added at once (one Undo removes them). Or add them yourself by clicking the route.
-5. **Click Save.** The route points stay as the Suunto app exported them; the file is saved in the [Suunto Routeplanner format](#file-format).
-6. **Import the saved file into the Suunto app** as a route and sync it to your watch.
-7. **Don't navigate the route in reverse** (see [Quick start](#quick-start)).
-
-### How Suunto reads waypoints
-
-According to [Suunto's route specification](https://apizone.suunto.com/route-description), a waypoint is imported only if:
-
-- it is a `<wpt>` with **exactly the same coordinates as one of the route points** (`rtept`/`trkpt`), or
-- it is a route point that has a `name` or `type`.
-
-The first condition is the most common reason why waypoints from other GPX files disappear on import. AddTurn GPX always places waypoints on route points, copying the coordinates exactly, moves waypoints close to the route onto it when you open a file, and warns you about any waypoint that isn't on one. A waypoint that is only a few metres off the route, or right on the line between two route points far apart, looks fine on a map but is ignored by the watch. A waypoint with no name gets an unnamed instruction. A waypoint with no type becomes a plain *Waypoint*. This was confirmed on real watches: they navigated the route and showed the distance to the next instruction.
-
-### On the watch
-
-![A Suunto watch navigating a route and announcing a sharp right turn 10 m ahead](docs/img/watch-navigation.jpg)
-
-While you navigate the route, the watch announces the instructions from the file:
-
-- **Blue bar at the bottom**: a waypoint is coming up. It shows the waypoint's icon (here a sharp right turn) and the distance to it (10 m).
-- **Bottom right field**: the remaining distance to the next waypoint.
-- The other fields (heart rate, pace, …) depend on how you set up the watch display.
 
 ## Installing on your phone and offline use
 
@@ -361,6 +357,6 @@ When you select a turn with the arrows or on the map, the list scrolls so the tu
 
 - The whole app is a single `index.html` (HTML, CSS and JavaScript) with no build step and no dependencies apart from the bundled Leaflet. `sw.js` is the service worker for offline use. Increase `CACHE_NAME` whenever the app files change.
 - Run it over HTTP, for example `python3 -m http.server` in the project folder, then open `http://localhost:8000`. Opened directly as a file (`file://`), OpenStreetMap blocks the map tiles.
-- `samples/` contains test GPX files: Suunto exports, all turn types, roundabouts and points of interest, waypoints defined in route points, a `windows-1250` file and broken files.
+- `samples/` contains test GPX files: exports from other apps, all turn types, roundabouts and points of interest, waypoints defined in route points, a `windows-1250` file and broken files.
 - `tests/` contains automated tests. Run them with `node tests/run.mjs tests/tiles.json tests/generator.json tests/editing.json tests/clicks.json tests/categories.json tests/planner.json tests/settings.json tests/shared.json tests/routeedit.json tests/passes.json tests/offline.json`. See [tests/README.md](tests/README.md).
 - `docs/dev/` contains development notes: design decisions, progress and the to-do list (in Czech).

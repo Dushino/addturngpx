@@ -135,5 +135,6 @@ Kontext: DESIGN.md → „Test 1 se Suunto supportem“. Trasa „test51 test1�
 - [x] (potvrzeno uživatelem 2026-11-28) Cyklus 94 (měřítko nad atribucí, v127): test uživatele – telefon: měřítko vidět po otevření, po Generate turns nad atribucí, s OpenTopoMap a Satellite; se skrytým profilem; na počítači beze změny
 - [x] (potvrzeno uživatelem 2026-12-17) Cyklus 95 (pohled mapy po spuštění, v128): test uživatele – aplikace nainstalovaná na Androidu, trasa s výškovým profilem otevřená, mapu posunout, aplikaci zavřít a několikrát spustit znovu → výřez stejný; totéž se skrytým profilem, v prázdném plánovači a na počítači; při plánování se mapa po zobrazení profilu dál neposouvá
 - [x] (uzavřeno uživatelem 2026-12-17 – nebude se dělat) Propojení s účtem Suunto: analýza v DESIGN.md → „Propojení s účtem Suunto“
-- [ ] Cyklus 96 (README: obecné GPX, FIT a GPX pro Suunto rovnocenně): kontrola a potvrzení uživatelem
-- [ ] Cyklus 97 (neutrální texty v aplikaci, v129): test uživatele – pole *Route name (shown on the watch)*, varování u waypointu mimo trasu a v Settings → Opening a file; popis aplikace při instalaci
+- [x] (nahrazeno cyklem 98) Cyklus 96 (README: obecné GPX, FIT a GPX pro Suunto rovnocenně): kontrola a potvrzení uživatelem
+- [x] (nahrazeno cyklem 98) Cyklus 97 (neutrální texty v aplikaci, v129): test uživatele – pole *Route name (shown on the watch)*, varování u waypointu mimo trasu a v Settings → Opening a file; popis aplikace při instalaci
+- [ ] Cyklus 98 (README a texty aplikace bez Suunta, v130): kontrola README a test uživatele – waypoint dál než 20 m od trasy (hláška, seznam, panel), Settings → Opening a file a Saved file

@@ -110,6 +110,7 @@ potvrzení od uživatele → další cyklus.
 | 95 | Mapa po spuštění tam, kde ji uživatel opustil: výškový profil obnovené trasy se při startu ukáže se zachovaným středem, posun pod 1 px (zaokrouhlení Leafletu) se neukládá (v128) | potvrzeno uživatelem (2026-12-17), testy 456/456 |
 | 96 | README (EN i CZ): obecné GPX, FIT / Garmin a GPX pro Suunto jako tři rovnocenné druhy souborů, obecný Quick start, samostatné oddíly (jen dokumentace, v128) | čeká na potvrzení uživatele |
 | 97 | Texty v aplikaci bez přednosti Suunta: popis v manifestu, název trasy, varování u waypointů mimo trasu i pro Export FIT; nové snímky README (v129) | čeká na test uživatele, testy 457/457 |
+| 98 | README a texty aplikace: rozlišené obecné GPX, GPX upravené pro Suunto a FIT; Suunto jen tam, kde je nutné (v130) | čeká na test uživatele, testy 457/457 |
 
 ## Deník
 ### Cyklus 0 (2026-10-16)
@@ -1010,3 +1011,9 @@ potvrzení od uživatele → další cyklus.
 - Ponecháno, protože platí jen pro Suunto: víc tras v souboru, `waypointIndices`. v129.
 - Testy: `snap.json` nové texty, `editing.json` +1 krok (popisek, neznámý typ, v panelu běžného GPX není Suunto, soubor bez trasy, popis v manifestu). Všechny sady **457/457**.
 - Snímky `overview`, `generator`, `editor` znovu (stejný postup jako v cyklu 93, živé dlaždice); `mobile` popisek neukazuje, beze změny.
+
+### Cyklus 98 – Suunto jen tam, kde je nutné (2026-12-17)
+- Požadavek uživatele (README začal upravovat sám, jeho změny ponechány a dotaženy): rozlišovat obecný soubor GPX, GPX upravený pro Suunto a FIT; odkazy na Suunto Routeplanner nahradit „jiným plánovačem tras“; Suunto vyhodit z veškerého textu kromě volby *waypointIndices*.
+- README EN i CZ: tabulka tří druhů souborů (co to je, otevření, uložení), oddíly *General GPX files*, *GPX modified for Suunto* (podmínky, varování, cesta do hodinek, obrazovka hodinek, formát souboru) a *FIT files*. Popsáno podle skutečnosti: Save má jediný výstup GPX, ten upravený, který je zároveň platné GPX 1.1. Doporučený postup zkrácen ze 7 kroků na 4. Z 57 výskytů slova Suunto zbylo 16 (druh souboru, odkazy na jeho oddíl, `creator`, `suunto-rp:waypointIndices`, adresa popisu formátu).
+- Aplikace (v130): „the watch will ignore it“ místo „ignored by Suunto and Export FIT“, hláška po otevření, soubor bez trasy, víc tras v souboru, nápověda *Opening a file* a *Write waypointIndices*, popis v manifestu. Platí i pro Garmin: waypoint mimo trasu se do FIT nedostane.
+- Testy: `snap.json` nové texty; krok v `editing.json` nově hlídá, že se v celé stránce slovo Suunto objeví jen v `suunto-rp:waypointIndices`. Všechny sady **457/457**.
