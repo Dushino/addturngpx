@@ -111,7 +111,7 @@ potvrzení od uživatele → další cyklus.
 | 96 | README (EN i CZ): obecné GPX, FIT / Garmin a GPX pro Suunto jako tři rovnocenné druhy souborů, obecný Quick start, samostatné oddíly (jen dokumentace, v128) | nahrazeno cyklem 98 |
 | 97 | Texty v aplikaci bez přednosti Suunta: popis v manifestu, název trasy, varování u waypointů mimo trasu i pro Export FIT; nové snímky README (v129) | nahrazeno cyklem 98, testy 457/457 |
 | 98 | README a texty aplikace: rozlišené obecné GPX, GPX upravené pro Suunto a FIT; Suunto jen tam, kde je nutné (v130) | potvrzeno uživatelem (2026-12-17), testy 457/457 |
-| 99 | Cesta, po které trasa vede, podle polohy i tehdy, když směr v 10 / 20 m neodpovídá žádné (falešné Keep right at fork, Route 2026-12-17, 38 m); testy pravidel cyklu 45 (v131) | implementováno, testy 465/465; čeká na test uživatele |
+| 99 | Cesta, po které trasa vede, podle polohy i tehdy, když směr v 10 / 20 m neodpovídá žádné (falešné Keep right at fork, Route 2026-12-17, 38 m); testy pravidel cyklu 45 (v131) | potvrzeno uživatelem (2026-12-17), testy 465/465 |
 
 ## Deník
 ### Cyklus 0 (2026-10-16)
@@ -1056,3 +1056,4 @@ potvrzení od uživatele → další cyklus.
 - Všech 28 průchodů prohlédnuto podle geometrie: u každého leží do 1 m od trasy právě jedna cesta. Typicky trasa rovně s falešným Keep / Turn → nic (Praha 8311, 9358, 12912, 13840 m; UTMB 114,54 km), odbočka vydávaná za rozcestí → Turn (Praha 2134 m, Brno---work 757 / 764 m, UTMB 173,72 km), chybějící odbočka na „T“ doplněna (Praha 1551, 4922, 8675 m), dvě odbočky 4 m od sebe (Praha 8675 vlevo + 8679 vpravo).
 - Brno---work 755 / 762 m: Turn right / Turn left tam dával generátor do cyklu 65 a Suunto tam samo zapsalo „Turn sharp right onto náměstí Svobody“ a „Turn sharp left“; Keep přišlo až se sektory.
 - Testy: `tiles.json` +2 (trasa uživatele se skutečnou dlaždicí 14/8978/5628, modelové křižovatky); na v130 oba selžou. Všechny sady **465/465**.
+- Potvrzeno uživatelem (2026-12-17).
